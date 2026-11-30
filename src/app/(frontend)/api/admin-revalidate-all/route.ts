@@ -114,7 +114,24 @@ export const GET = async (req: Request) => {
       return NextResponse.json({ ok: true, type: 'post', slug, path, at: Date.now() })
     }
 
-    return NextResponse.json({ ok: false, error: `No page or post with slug "${slug}"` }, { status: 404 })
+    // Case studies are cached under their own tag; a redeploy doesn't clear it.
+    const studyRes = await payload.find({
+      collection: 'case-studies',
+      where: { slug: { equals: slug } },
+      limit: 1,
+      depth: 0,
+      locale: 'en',
+    })
+    if (studyRes.docs[0]) {
+      const path = `/case-studies/${slug}`
+      revalidatePath(path)
+      revalidatePath(`/ar${path}`)
+      revalidatePath('/case-studies')
+      revalidateTag(`case_study_${slug}`)
+      return NextResponse.json({ ok: true, type: 'case-study', slug, path, at: Date.now() })
+    }
+
+    return NextResponse.json({ ok: false, error: `No page, post or case study with slug "${slug}"` }, { status: 404 })
   }
 
   const from = Number(url.searchParams.get('from') || '0')
