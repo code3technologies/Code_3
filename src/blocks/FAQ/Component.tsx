@@ -67,6 +67,7 @@ const FaqItem = ({
     <div className="border-b border-border">
       <button
         onClick={onClick}
+        aria-expanded={isOpen}
         className="w-full flex justify-between items-center gap-4 text-left py-5"
       >
         <span className="font-medium text-foreground">{faq.question}</span>
@@ -78,11 +79,12 @@ const FaqItem = ({
           />
         </span>
       </button>
-      {isOpen && (
-        <div className="pb-5 pr-8 text-sm text-gray-600 leading-relaxed">
-          <p>{renderAnswer(faq.answer)}</p>
-        </div>
-      )}
+      {/* Always in the HTML, only hidden when closed: rendering answers only
+          once opened left every answer but the first out of the page that
+          search engines and AI crawlers read. */}
+      <div className={isOpen ? 'pb-5 pr-8 text-sm text-gray-600 leading-relaxed' : 'hidden'}>
+        <p>{renderAnswer(faq.answer)}</p>
+      </div>
     </div>
   )
 }
