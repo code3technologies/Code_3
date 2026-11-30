@@ -147,7 +147,7 @@ export function NewsletterSignup({ source, variant = 'card', locale: localeProp,
             aria-live="polite"
             className={cn('mt-2 min-h-[1.25rem] text-xs', status === 'error' ? (onFooter ? 'text-white' : 'text-primary_red') : 'text-transparent')}
           >
-            {status === 'error' ? message : '.'}
+            {status === 'error' ? message : null}
           </p>
           <p className={cn('text-xs leading-relaxed', onFooter ? 'text-white/90' : 'text-gray-500')}>{t.note}</p>
         </form>

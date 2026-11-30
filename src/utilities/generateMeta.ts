@@ -96,6 +96,8 @@ export const generateMeta = async (args: {
     },
     verification: getSiteVerification(),
     title,
-    keywords: doc?.meta?.keywords || undefined,
+    // No meta keywords: Google ignores them, and long lists read as
+    // over-optimisation to other crawlers. The CMS field is kept for internal
+    // keyword notes but is no longer output.
   }
 }
