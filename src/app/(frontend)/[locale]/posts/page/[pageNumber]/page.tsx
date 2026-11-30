@@ -14,17 +14,18 @@ export const revalidate = 600
 
 type Args = {
   params: Promise<{
+    locale?: string
     pageNumber: string
   }>
 }
 
 export default async function Page({ params: paramsPromise }: Args) {
-  const { pageNumber } = await paramsPromise
+  const { pageNumber, locale } = await paramsPromise
   const payload = await getPayload({ config: configPromise })
 
   const sanitizedPageNumber = Number(pageNumber)
 
-  if (!Number.isInteger(sanitizedPageNumber)) notFound()
+  if (!Number.isInteger(sanitizedPageNumber) || sanitizedPageNumber < 1) notFound()
 
   // Fetched in full (not server-paginated) so the search box and category
   // filters on CollectionArchive can work instantly against the whole set —
@@ -46,6 +47,12 @@ export default async function Page({ params: paramsPromise }: Args) {
     }),
   ])
 
+  // Each /posts/page/N shows its own 9 posts, linked with real pagination
+  // links, so crawlers can reach the whole archive. Pages past the end 404.
+  const totalPages = Math.max(1, Math.ceil(posts.docs.length / 9))
+  if (sanitizedPageNumber > totalPages) notFound()
+  const basePath = `${locale === 'ar' ? '/ar' : ''}/posts/page`
+
   return (
     <div className="pt-24 pb-24">
       <PageClient />
@@ -55,8 +62,13 @@ export default async function Page({ params: paramsPromise }: Args) {
         </div>
       </div>
 
-      <Suspense fallback={<StaticFirstPage posts={posts.docs} />}>
-        <CollectionArchive posts={posts.docs} categories={categories.docs} />
+      <Suspense fallback={<StaticFirstPage posts={posts.docs} page={sanitizedPageNumber} basePath={basePath} />}>
+        <CollectionArchive
+          posts={posts.docs}
+          categories={categories.docs}
+          currentPage={sanitizedPageNumber}
+          basePath={basePath}
+        />
       </Suspense>
 
       <div className="container mt-16 max-w-3xl">

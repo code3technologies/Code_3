@@ -65,7 +65,7 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
     description: `${device.title} - genuine ${device.brand} video conferencing hardware for ${device.roomSize?.toLowerCase()} rooms. Request a quote from CODE3 Technologies.`,
     alternates: {
       canonical: path,
-      languages: { en: path, ar: `/ar${path}` },
+      languages: { en: path, ar: `/ar${path}`, 'x-default': path },
     },
   }
 }

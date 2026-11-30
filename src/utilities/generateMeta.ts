@@ -74,6 +74,8 @@ export const generateMeta = async (args: {
         : undefined,
       title,
       url: canonicalPath,
+      locale: locale === 'ar' ? 'ar_AE' : 'en_AE',
+      alternateLocale: locale === 'ar' ? ['en_AE'] : ['ar_AE'],
       // Blog posts are articles (with dates) for link previews and crawlers;
       // pages stay "website".
       ...(doc && !('layout' in doc)
@@ -89,6 +91,7 @@ export const generateMeta = async (args: {
       languages: {
         en: basePath,
         ar: arPath,
+        'x-default': basePath,
       },
     },
     verification: getSiteVerification(),
