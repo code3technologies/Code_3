@@ -7,15 +7,19 @@ import { Card, CardPostData } from '@/components/Card'
 import { Pagination } from '@/components/Pagination'
 import { PageRange } from '@/components/PageRange'
 import type { Category } from '@/payload-types'
+import { POSTS_PER_PAGE, PostsPageLinks } from './PostsPageLinks'
 
 export type Props = {
   posts: CardPostData[]
   categories?: Category[]
   currentPage?: number
+  // Set on the blog index: pagination becomes real /posts/page/N links and the
+  // page comes from the route. Without it (archive block), ?page= is used.
+  basePath?: string
 }
 
 export const CollectionArchive: React.FC<Props> = (props) => {
-  const { posts, categories = [] } = props
+  const { posts, categories = [], basePath, currentPage: routePage } = props
   const searchParams = useSearchParams()
   const [search, setSearch] = useState('')
   const [activeCategory, setActiveCategory] = useState<string | null>(null)
@@ -45,25 +49,28 @@ export const CollectionArchive: React.FC<Props> = (props) => {
 
   // Get current page from URL, default to 1
   const currentPage = useMemo(() => {
+    if (basePath) return routePage && routePage > 0 ? routePage : 1
     const page = searchParams.get('page')
     const parsedPage = page ? parseInt(page, 10) : 1
     return isNaN(parsedPage) || parsedPage < 1 ? 1 : parsedPage
-  }, [searchParams])
+  }, [searchParams, basePath, routePage])
 
-  // Pagination configuration - 9 posts per page
-  const POSTS_PER_PAGE = 9
+  // While searching or filtering on the blog index, show every match on one
+  // page; the route-based pages only apply to the unfiltered list.
+  const filtering = Boolean(basePath && (search.trim() || activeCategory))
   const totalPosts = filteredPosts.length
-  const totalPages = Math.ceil(totalPosts / POSTS_PER_PAGE)
+  const totalPages = filtering ? 1 : Math.ceil(totalPosts / POSTS_PER_PAGE)
   // Filtering can leave the URL's ?page= pointing past the end of the new,
   // smaller result set — clamp instead of showing an empty page.
   const safePage = Math.min(currentPage, Math.max(totalPages, 1))
 
   const paginatedPosts = useMemo(() => {
     if (filteredPosts.length === 0) return []
+    if (filtering) return filteredPosts
     const startIndex = (safePage - 1) * POSTS_PER_PAGE
     const endIndex = startIndex + POSTS_PER_PAGE
     return filteredPosts.slice(startIndex, endIndex)
-  }, [filteredPosts, safePage])
+  }, [filteredPosts, safePage, filtering])
 
   return (
     <div className={cn('container')}>
@@ -128,7 +135,7 @@ export const CollectionArchive: React.FC<Props> = (props) => {
           <PageRange
             collection="posts"
             currentPage={safePage}
-            limit={POSTS_PER_PAGE}
+            limit={filtering ? totalPosts : POSTS_PER_PAGE}
             totalDocs={totalPosts}
           />
         </div>
@@ -156,8 +163,11 @@ export const CollectionArchive: React.FC<Props> = (props) => {
       )}
 
       {/* Pagination Component - only show if there's more than one page */}
-      {totalPages > 1 && totalPosts > POSTS_PER_PAGE && (
-        <Pagination page={safePage} totalPages={totalPages} useQueryParams={true} />
+      {basePath ? (
+        <PostsPageLinks page={safePage} totalPages={totalPages} basePath={basePath} />
+      ) : (
+        totalPages > 1 &&
+        totalPosts > POSTS_PER_PAGE && <Pagination page={safePage} totalPages={totalPages} useQueryParams={true} />
       )}
     </div>
   )
