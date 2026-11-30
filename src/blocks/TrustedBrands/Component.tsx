@@ -2,7 +2,7 @@
 
 import type { TrustedBrandsBlock as TrustedBrandsBlockProps } from 'src/payload-types'
 import { cn } from '@/utilities/ui'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import type { Media as MediaType, Page } from 'src/payload-types'
 import { Media } from '@/components/Media'
 import Link from 'next/link'
@@ -30,7 +30,14 @@ export const TrustedBrandsBlock: React.FC<Props> = ({
   const isGrid = displayStyle === 'grid'
   const isHorizontalScroll = displayStyle === 'horizontalScroll'
   const isMarquee = !isGrid && !isHorizontalScroll
-  const duplicatedBrands = isMarquee && safeBrands.length > 0 ? [...safeBrands, ...safeBrands, ...safeBrands] : safeBrands
+  // The marquee needs three copies to loop seamlessly, but rendering all three
+  // on the server put every logo in the HTML three times (and tripled the
+  // image markup). The server sends one copy; the loop copies and the
+  // animation are added in the browser after hydration.
+  const [looping, setLooping] = useState(false)
+  useEffect(() => setLooping(true), [])
+  const copies = isMarquee && looping ? 3 : 1
+  const duplicatedBrands = Array.from({ length: copies }).flatMap(() => safeBrands)
   const safeAnimationSpeed = animationSpeed || 'normal'
   // A fixed duration made long logo lists fly past (62 logos in 50s on the
   // ADGM page). Time it per logo instead, so every marquee moves at the same
@@ -202,8 +209,8 @@ export const TrustedBrandsBlock: React.FC<Props> = ({
               <div
                 className={cn(
                   'flex items-center whitespace-nowrap',
-                  'animate-marquee',
-                  pauseOnHover && 'hover:[animation-play-state:paused]'
+                  looping && 'animate-marquee',
+                  looping && pauseOnHover && 'hover:[animation-play-state:paused]'
                 )}
                 style={
                   {
@@ -218,6 +225,7 @@ export const TrustedBrandsBlock: React.FC<Props> = ({
                     // Spacing as padding, not flex gap, so the track is exactly
                     // three equal copies and the one-third loop is seamless.
                     className="group flex-shrink-0 flex items-center justify-center pr-8 md:pr-12 lg:pr-16 xl:pr-20"
+                    aria-hidden={index >= safeBrands.length ? true : undefined}
                   >
                     <BrandLogo brand={brand} index={index} />
                   </div>
