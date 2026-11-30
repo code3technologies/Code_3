@@ -44,6 +44,7 @@ function AccordionItem({
     <div className="rounded-xl border border-border bg-gray-50/60 transition-colors">
       <button
         onClick={onClick}
+        aria-expanded={isOpen}
         className="flex w-full items-start justify-between gap-4 px-5 py-4 text-left"
       >
         <div>
@@ -55,8 +56,9 @@ function AccordionItem({
         </span>
       </button>
 
-      {isOpen && (
-        <div className="border-t border-border px-5 pb-5 pt-4">
+      {/* Always in the HTML (hidden when closed) so crawlers can read it. */}
+      {(
+        <div className={isOpen ? "border-t border-border px-5 pb-5 pt-4" : "hidden"}>
           {item.detailSubtitle && <p className="mb-4 text-sm leading-relaxed text-gray-600">{item.detailSubtitle}</p>}
 
           {detailItems && detailItems.length > 0 && (
