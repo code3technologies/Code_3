@@ -40,7 +40,19 @@ export const OrganizationSchema = async () => {
     // Clean profile URLs only: drop tracking parameters (?igsh=...) and
     // share.google short links, which are redirects, not the profile itself.
     .filter((url) => !/^https?:\/\/share\.google\//i.test(url))
-    .map((url) => url.split('?')[0])
+    .map((url) => {
+      // Drop tracking parameters only; keep meaningful ones such as the
+      // Google Maps profile id (?cid=...).
+      try {
+        const u = new URL(url)
+        for (const key of [...u.searchParams.keys()]) {
+          if (/^(igsh|igshid|utm_\w+|si|fbclid|gclid)$/i.test(key)) u.searchParams.delete(key)
+        }
+        return u.toString()
+      } catch {
+        return url
+      }
+    })
 
   const schema = {
     '@context': 'https://schema.org',
