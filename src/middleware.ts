@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { GONE_PATHS } from './utilities/gonePaths'
 
 // Arabic pages live at /ar/* but are served by the exact same route files as
 // their English counterparts (e.g. /ar/service/it-amc-dubai-uae -> service/[slug]).
@@ -16,21 +17,7 @@ import { NextRequest, NextResponse } from 'next/server'
 // dynamic-API call and stay eligible for static/ISR caching.
 const PREVIEW_SEGMENT = 'preview-render'
 
-// CODE3 no longer offers digital services. Their pages were deleted, so these
-// URLs answer 410 Gone (removed on purpose) rather than 404, which tells
-// Google to drop them from the index sooner. Covers the old short slugs and
-// the -dubai-uae slugs, in English and Arabic.
-const RETIRED_DIGITAL_SLUGS = [
-  'seo',
-  'mobile-app-development',
-  'web-development',
-  'ui-ux-design',
-  'brand-identity-and-design',
-]
-const GONE_PATHS = new Set(
-  RETIRED_DIGITAL_SLUGS.flatMap((slug) => [`/service/${slug}`, `/service/${slug}-dubai-uae`]),
-)
-
+// Retired URLs answer 410 Gone, which tells Google to drop them sooner than a 404.
 const goneResponse = (isArabic: boolean) =>
   new NextResponse(
     isArabic

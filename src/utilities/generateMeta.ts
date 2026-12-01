@@ -5,6 +5,7 @@ import type { Media, Page, Post, Config } from '../payload-types'
 import { mergeOpenGraph } from './mergeOpenGraph'
 import { getServerSideURL } from './getURL'
 import { getSiteVerification } from './getSiteVerification'
+import { hasArabicTitle, isArabicTranslated } from './arabicTranslation'
 
 const getImageURL = (image?: Media | Config['db']['defaultIDType'] | null) => {
   const serverUrl = getServerSideURL()
@@ -58,8 +59,15 @@ export const generateMeta = async (args: {
   // back to English), so they canonicalise to the English URL to avoid
   // duplicates. A page whose Arabic meta title is actually written in Arabic
   // has been translated, so its /ar URL is canonical for itself.
-  const isTranslatedArabic = locale === 'ar' && /[؀-ۿ]/.test(doc?.meta?.title || '')
+  const isTranslatedArabic = locale === 'ar' && hasArabicTitle(doc?.meta?.title)
   const canonicalPath = isTranslatedArabic ? arPath : basePath
+  // Only list the Arabic alternate when an Arabic version really exists. An
+  // untranslated /ar page canonicalises to English, and Google ignores
+  // hreflang that points at a non-canonical URL.
+  const hasArabicVersion =
+    locale === 'ar'
+      ? isTranslatedArabic
+      : Boolean(doc?.id) && (await isArabicTranslated('layout' in (doc || {}) ? 'pages' : 'posts', String(doc!.id)))
 
   return {
     description: doc?.meta?.description,
@@ -75,7 +83,7 @@ export const generateMeta = async (args: {
       title,
       url: canonicalPath,
       locale: locale === 'ar' ? 'ar_AE' : 'en_AE',
-      alternateLocale: locale === 'ar' ? ['en_AE'] : ['ar_AE'],
+      ...(hasArabicVersion ? { alternateLocale: locale === 'ar' ? ['en_AE'] : ['ar_AE'] } : {}),
       // Blog posts are articles (with dates) for link previews and crawlers;
       // pages stay "website".
       ...(doc && !('layout' in doc)
@@ -90,7 +98,7 @@ export const generateMeta = async (args: {
       canonical: canonicalPath,
       languages: {
         en: basePath,
-        ar: arPath,
+        ...(hasArabicVersion ? { ar: arPath } : {}),
         'x-default': basePath,
       },
     },

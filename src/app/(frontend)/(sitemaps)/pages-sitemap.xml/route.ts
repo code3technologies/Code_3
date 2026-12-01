@@ -2,7 +2,8 @@ import { getServerSideSitemap } from 'next-sitemap'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import { unstable_cache } from 'next/cache'
-import { buildLocalizedSitemapEntries } from '@/utilities/localizedSitemapEntry'
+import { buildLocalizedSitemapEntries, getExcludedSitemapPaths } from '@/utilities/localizedSitemapEntry'
+import { getTranslatedArabicSlugs } from '@/utilities/arabicTranslation'
 import { getOpenJobs, isJobOpen } from '@/utilities/jobs'
 
 const getPagesSitemap = unstable_cache(
@@ -36,6 +37,7 @@ const getPagesSitemap = unstable_cache(
     })
 
     const dateFallback = new Date().toISOString()
+    const [excluded, translatedAr] = await Promise.all([getExcludedSitemapPaths(), getTranslatedArabicSlugs('pages')])
 
     // /search is noindex and /posts 307-redirects to /posts/page/1, so list
     // only the real blog index; sitemaps should hold indexable 200 URLs.
@@ -56,7 +58,8 @@ const getPagesSitemap = unstable_cache(
             // URLs that duplicate/404 instead of the real ones.
             const isService = !!page.serviceCategory && page.serviceCategory !== 'none'
             const path = page.slug === 'home' ? '/' : isService ? `/service/${page.slug}` : `/${page.slug}`
-            return buildLocalizedSitemapEntries(SITE_URL, path, page.updatedAt || dateFallback)
+            if (excluded.has(path)) return []
+            return buildLocalizedSitemapEntries(SITE_URL, path, page.updatedAt || dateFallback, translatedAr.has(page.slug as string))
           })
       : []
 
@@ -104,7 +107,7 @@ const getPagesSitemap = unstable_cache(
 
     return [...defaultSitemap, ...sitemap, ...deviceSitemap, ...caseStudySitemap, ...jobSitemap]
   },
-  ['pages-sitemap'],
+  ['pages-sitemap', 'v2-arabic-hreflang'],
   {
     tags: ['pages-sitemap'],
   },

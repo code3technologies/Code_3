@@ -63,6 +63,6 @@ export const metadata: Metadata = {
   title: 'IT Case Studies: Client Results in Dubai & UAE | CODE3',
   description:
     'Real IT projects delivered by CODE3 for businesses across Dubai and the UAE - the challenge, the solution and the results.',
-  alternates: { canonical: '/case-studies', languages: { en: '/case-studies', ar: '/ar/case-studies', 'x-default': '/case-studies' } },
+  alternates: { canonical: '/case-studies', languages: { en: '/case-studies', 'x-default': '/case-studies' } },
   openGraph: mergeOpenGraph({ title: 'IT Case Studies: Client Results in Dubai & UAE | CODE3', url: '/case-studies' }),
 }
