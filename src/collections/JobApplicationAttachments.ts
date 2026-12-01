@@ -1,9 +1,12 @@
+import { privateBlobFileHandler } from '@/utilities/privateBlobFileHandler'
 import { isAdmin } from '@/access/isAdmin'
 import { CollectionConfig } from 'payload'
 
 export const JobApplicationAttachments: CollectionConfig = {
   slug: 'job-application-attachments',
   upload: {
+    // Private Blob store: serve files with the token (see privateBlobFileHandler).
+    handlers: [privateBlobFileHandler],
     mimeTypes: [
       'application/pdf',
       'application/msword',
