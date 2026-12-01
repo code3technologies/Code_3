@@ -57,7 +57,14 @@ export const OrganizationSchema = async () => {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
+    // Stable entity id, plus the short forms of the name: other companies are
+    // also called "Code3", so search engines and AI tools need the full name,
+    // the variants and the location tied together in one entity.
+    '@id': `${siteUrl.replace(/\/+$/, '')}/#organization`,
     name: address?.companyName || 'CODE3 Technologies',
+    alternateName: ['CODE3', 'CODE 3'],
+    description:
+      'CODE3 Technologies is a Dubai-based IT infrastructure, cybersecurity, security systems and audio-visual integrator serving businesses across the UAE.',
     url: siteUrl,
     ...(squareLogoUrl ? { logo: squareLogoUrl } : {}),
     ...(logo?.url ? { image: getMediaUrl(logo.url) } : {}),

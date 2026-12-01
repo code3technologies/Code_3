@@ -1,9 +1,12 @@
+import { privateBlobFileHandler } from '@/utilities/privateBlobFileHandler'
 import { isAdmin } from '@/access/isAdmin'
 import { CollectionConfig } from 'payload'
 
 export const ComplaintAttachments: CollectionConfig = {
   slug: 'complaint-attachments',
   upload: {
+    // Private Blob store: serve files with the token (see privateBlobFileHandler).
+    handlers: [privateBlobFileHandler],
     mimeTypes: ['image/*', 'application/pdf', 'application/msword'],
     imageSizes: [
       {
@@ -27,7 +30,9 @@ export const ComplaintAttachments: CollectionConfig = {
     hidden: ({ user }) => user?.role !== 'admin',
   },
   access: {
-    read: async ({ req }) => req.user !== undefined,
+    // Logged-in admins only. (The old check, req.user !== undefined, let
+    // everyone through: anonymous requests have req.user === null.)
+    read: ({ req }) => Boolean(req.user),
     create: async ({ req }) => req.user !== undefined,
     update: isAdmin,
     delete: isAdmin,

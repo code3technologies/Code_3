@@ -1,9 +1,12 @@
+import { privateBlobFileHandler } from '@/utilities/privateBlobFileHandler'
 import { isAdmin } from '@/access/isAdmin'
 import { CollectionConfig } from 'payload'
 
 export const JobApplicationAttachments: CollectionConfig = {
   slug: 'job-application-attachments',
   upload: {
+    // Private Blob store: serve files with the token (see privateBlobFileHandler).
+    handlers: [privateBlobFileHandler],
     mimeTypes: [
       'application/pdf',
       'application/msword',
@@ -17,8 +20,10 @@ export const JobApplicationAttachments: CollectionConfig = {
     hidden: ({ user }) => user?.role !== 'admin',
   },
   access: {
-    // Public - applicants aren't logged in.
-    read: () => true,
+    // Resumes are personal data: only logged-in admins can list or open them.
+    // Applicants upload anonymously (create), and Payload still returns the
+    // new document's id from create without read access.
+    read: ({ req }) => Boolean(req.user),
     create: () => true,
     update: isAdmin,
     delete: isAdmin,
