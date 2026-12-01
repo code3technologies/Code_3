@@ -30,7 +30,9 @@ export const ComplaintAttachments: CollectionConfig = {
     hidden: ({ user }) => user?.role !== 'admin',
   },
   access: {
-    read: async ({ req }) => req.user !== undefined,
+    // Logged-in admins only. (The old check, req.user !== undefined, let
+    // everyone through: anonymous requests have req.user === null.)
+    read: ({ req }) => Boolean(req.user),
     create: async ({ req }) => req.user !== undefined,
     update: isAdmin,
     delete: isAdmin,
