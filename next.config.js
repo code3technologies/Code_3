@@ -72,6 +72,22 @@ const nextConfig = {
   },
   reactStrictMode: true,
   redirects,
+  // Basic security headers (HSTS is already set by Vercel). frame-ancestors
+  // 'self' still allows the Payload admin's live preview, which frames the
+  // site from the same origin.
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+        ],
+      },
+    ]
+  },
   // Default is 60s. The shared MongoDB Atlas M0 tier this project's build
   // connects to has enough latency variance that even a single reasonably
   // busy page (the homepage in particular, which fetches header nav data,

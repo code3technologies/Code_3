@@ -2,7 +2,8 @@ import { getServerSideSitemap } from 'next-sitemap'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import { unstable_cache } from 'next/cache'
-import { buildLocalizedSitemapEntries } from '@/utilities/localizedSitemapEntry'
+import { buildLocalizedSitemapEntries, getExcludedSitemapPaths } from '@/utilities/localizedSitemapEntry'
+import { getTranslatedArabicSlugs } from '@/utilities/arabicTranslation'
 
 const getPostsSitemap = unstable_cache(
   async () => {
@@ -34,18 +35,24 @@ const getPostsSitemap = unstable_cache(
     })
 
     const dateFallback = new Date().toISOString()
+    const [excluded, translatedAr] = await Promise.all([getExcludedSitemapPaths(), getTranslatedArabicSlugs('posts')])
 
     const sitemap = results.docs
       ? results.docs
-          .filter((post) => Boolean(post?.slug))
+          .filter((post) => Boolean(post?.slug) && !excluded.has(`/posts/${post.slug}`))
           .flatMap((post) =>
-            buildLocalizedSitemapEntries(SITE_URL, `/posts/${post?.slug}`, post.updatedAt || dateFallback),
+            buildLocalizedSitemapEntries(
+              SITE_URL,
+              `/posts/${post?.slug}`,
+              post.updatedAt || dateFallback,
+              translatedAr.has(post.slug as string),
+            ),
           )
       : []
 
     return sitemap
   },
-  ['posts-sitemap'],
+  ['posts-sitemap', 'v2-arabic-hreflang'],
   {
     tags: ['posts-sitemap'],
   },

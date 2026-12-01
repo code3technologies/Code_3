@@ -202,7 +202,7 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
   return {
     title,
     description,
-    alternates: { canonical: path, languages: { en: path, ar: `/ar${path}`, 'x-default': path } },
+    alternates: { canonical: path, languages: { en: path, 'x-default': path } },
     openGraph: mergeOpenGraph({ title, description, url: path }),
   }
 }

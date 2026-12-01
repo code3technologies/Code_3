@@ -88,7 +88,7 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
       'IT, cybersecurity, cloud, networking and AV insights from the CODE3 Technologies team in Dubai and the UAE.',
     alternates: {
       canonical: path,
-      languages: { en: path, ar: `/ar${path}`, 'x-default': path },
+      languages: { en: path, 'x-default': path },
     },
     openGraph: mergeOpenGraph({ title: 'Insights & Articles | CODE3', url: path }),
   }

@@ -17,6 +17,7 @@ import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
 import type { Locale } from '@/utilities/getLocale'
 import { extractHeadings } from '@/utilities/extractHeadings'
+import { demoteH1 } from '@/utilities/demoteH1'
 import { PostTableOfContents } from '@/components/PostTableOfContents'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { BlogPostingSchema } from '@/components/StructuredData/BlogPostingSchema'
@@ -59,7 +60,8 @@ export default async function Post({ params: paramsPromise }: Args) {
   // this fixes.
   if (!post) return await PayloadRedirects({ url })
 
-  const headings = extractHeadings(post.content)
+  const content = demoteH1(post.content)
+  const headings = extractHeadings(content)
 
   const curatedRelated = (post.relatedPosts || []).filter(
     (related): related is Post => typeof related === 'object' && related !== null,
@@ -93,7 +95,7 @@ export default async function Post({ params: paramsPromise }: Args) {
 
               <PostTableOfContents headings={headings} />
 
-              <RichText data={post.content} enableGutter={false} />
+              <RichText data={content} enableGutter={false} />
 
               <p className="mt-4 border-t border-border pt-6 text-base leading-relaxed text-gray-700">
                 <Link href={cta.href} className="font-semibold text-primary_red hover:underline">

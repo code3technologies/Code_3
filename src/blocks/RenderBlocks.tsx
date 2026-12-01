@@ -1,3 +1,4 @@
+import { slimMedia } from '@/utilities/slimMedia'
 import React, { Fragment } from 'react'
 
 import type { Page } from '@/payload-types'
@@ -249,7 +250,13 @@ export const RenderBlocks: React.FC<{
   currentPage?: Page | null
   locale?: Locale
 }> = (props) => {
-  const { blocks, currentPage, locale } = props
+  const { locale } = props
+  // Strip media docs to the fields components use before they reach client
+  // components (see slimMedia). One shared cache keeps repeated references
+  // identical so the payload can still de-duplicate them.
+  const seen = new WeakMap<object, unknown>()
+  const blocks = slimMedia(props.blocks, seen)
+  const currentPage = slimMedia(props.currentPage, seen)
 
   const hasBlocks = blocks && Array.isArray(blocks) && blocks.length > 0
 

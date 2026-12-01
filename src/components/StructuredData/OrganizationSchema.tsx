@@ -35,7 +35,12 @@ export const OrganizationSchema = async () => {
     socialLinks?.twitter,
     socialLinks?.youtube,
     socialLinks?.googleBusiness,
-  ].filter((url): url is string => Boolean(url))
+  ]
+    .filter((url): url is string => Boolean(url))
+    // Clean profile URLs only: drop tracking parameters (?igsh=...) and
+    // share.google short links, which are redirects, not the profile itself.
+    .filter((url) => !/^https?:\/\/share\.google\//i.test(url))
+    .map((url) => url.split('?')[0])
 
   const schema = {
     '@context': 'https://schema.org',
@@ -85,31 +90,9 @@ export const OrganizationSchema = async () => {
       'Unified Communication',
     ],
     ...(sameAs.length > 0 ? { sameAs } : {}),
-    ...(reviewsData?.rating && reviewsData.userRatingsTotal
-      ? {
-          aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: reviewsData.rating,
-            reviewCount: reviewsData.userRatingsTotal,
-            bestRating: 5,
-          },
-        }
-      : {}),
-    // Individual reviews live here too (not in a second script block) -
-    // Google expects aggregateRating and review to describe the same
-    // entity instance, and a page previously got two separate
-    // ProfessionalService declarations (this one, plus another from the
-    // Testimonials block) when it should only ever have one.
-    ...(reviewsData?.reviews && reviewsData.reviews.length > 0
-      ? {
-          review: reviewsData.reviews.map((r) => ({
-            '@type': 'Review',
-            author: { '@type': 'Person', name: r.author_name },
-            reviewRating: { '@type': 'Rating', ratingValue: r.rating, bestRating: 5 },
-            reviewBody: r.text,
-          })),
-        }
-      : {}),
+    // No aggregateRating / review here: Google does not show stars for ratings
+    // a business publishes about itself, and repeating them sitewide risks a
+    // structured-data manual action. Reviews stay visible on the page itself.
   }
 
   return (

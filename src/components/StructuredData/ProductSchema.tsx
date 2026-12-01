@@ -2,11 +2,10 @@ import type { Device } from '@/payload-types'
 import { getMediaUrl } from '@/utilities/getMediaUrl'
 import { getServerSideURL } from '@/utilities/getURL'
 
-// Device catalog pages had zero structured data despite being a real
-// hardware catalog (brand, category, specs, images) - same rationale as
-// ServiceSchema for /service pages. Deliberately omits `offers` - these are
-// request-a-quote pages with no stored price/availability, and fabricating
-// either would be misleading structured data rather than a real signal.
+// Device pages are request-a-quote pages (no stored price), so they are
+// marked up as the supply-and-installation Service CODE3 provides, not as a
+// Product: Product markup without offers/review/rating is flagged invalid by
+// Google, and fabricating a price would be misleading.
 export const ProductSchema = ({ device, path }: { device: Device; path: string }) => {
   const siteUrl = getServerSideURL().replace(/\/+$/, '')
 
@@ -19,11 +18,13 @@ export const ProductSchema = ({ device, path }: { device: Device; path: string }
 
   const schema = {
     '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: device.title,
+    '@type': 'Service',
+    name: `${device.title} supply and installation in Dubai`,
+    serviceType: device.category || 'IT and AV equipment supply and installation',
+    provider: { '@type': 'Organization', name: 'CODE3 Technologies', url: siteUrl },
+    areaServed: { '@type': 'Country', name: 'United Arab Emirates' },
     url: `${siteUrl}${path}`,
     brand: { '@type': 'Brand', name: device.brand },
-    ...(device.category ? { category: device.category } : {}),
     ...(device.shortDescription ? { description: device.shortDescription } : {}),
     ...(images.length > 0 ? { image: images } : {}),
   }

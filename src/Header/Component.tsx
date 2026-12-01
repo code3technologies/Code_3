@@ -1,6 +1,7 @@
 import { HeaderClient } from './Component.client'
 import { TopBar } from './TopBar'
 import { getCachedGlobal } from '@/utilities/getGlobals'
+import { slimMedia } from '@/utilities/slimMedia'
 import { getMediaUrl } from '@/utilities/getMediaUrl'
 import type { Locale } from '@/utilities/getLocale'
 import { getCachedBrandDevices } from '@/components/DeviceCatalog/getBrandDevices'
@@ -196,10 +197,10 @@ export async function Header({ locale }: { locale: Locale }) {
     <>
       <TopBar locale={locale} />
       <HeaderClient
-        data={data}
-        navigationPages={navigationPages}
-        techPartners={techPartners}
-        productBrands={productBrands}
+        data={slimMedia(data)}
+        navigationPages={slimMedia(navigationPages)}
+        techPartners={slimMedia(techPartners)}
+        productBrands={slimMedia(productBrands)}
       />
     </>
   )
