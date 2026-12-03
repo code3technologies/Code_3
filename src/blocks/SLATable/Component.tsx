@@ -9,7 +9,14 @@ import { CtaButton } from '@/components/site/CtaButton'
 
 type Props = {
   className?: string
+  locale?: string
 } & SLATableBlockProps
+
+// Fixed labels rendered by the block itself (not editable in the CMS), per locale.
+const LABELS = {
+  en: { High: 'High Priority', Medium: 'Medium Priority', Low: 'Low Priority', remote: 'Remote Support', onsite: 'Onsite Support', resolution: 'Target Resolution' },
+  ar: { High: 'أولوية عالية', Medium: 'أولوية متوسطة', Low: 'أولوية منخفضة', remote: 'الدعم عن بُعد', onsite: 'الدعم في الموقع', resolution: 'الحل المستهدف' },
+} as const
 
 const severityStyles = {
   red: {
@@ -63,7 +70,9 @@ export const SLATableBlock: React.FC<Props> = ({
   ctaText,
   ctaLabel,
   ctaUrl,
+  locale,
 }) => {
+  const t = locale === 'ar' ? LABELS.ar : LABELS.en
   if (!rows || rows.length === 0) return null
 
   return (
@@ -112,7 +121,7 @@ export const SLATableBlock: React.FC<Props> = ({
                         styles.pill,
                       )}
                     >
-                      {row.priority} Priority
+                      {t[(row.priority || 'Medium') as 'High' | 'Medium' | 'Low']}
                     </span>
 
                     <p className="mt-3 text-base font-bold text-foreground">{row.impact}</p>
@@ -130,7 +139,7 @@ export const SLATableBlock: React.FC<Props> = ({
                     <div className="mt-4 grid grid-cols-1 gap-x-4 gap-y-5 border-t border-black/5 pt-4 sm:grid-cols-3">
                       <div className="flex flex-col">
                         <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-gray-400">
-                          <Headset className="h-3 w-3" /> Remote Support
+                          <Headset className="h-3 w-3" /> {t.remote}
                         </div>
                         <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
                           <span className={cn('inline-flex w-fit items-center rounded-lg px-2.5 py-1 text-base font-bold', styles.chip)}>
@@ -144,7 +153,7 @@ export const SLATableBlock: React.FC<Props> = ({
                       </div>
                       <div className="flex flex-col">
                         <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-gray-400">
-                          <MapPinned className="h-3 w-3" /> Onsite Support
+                          <MapPinned className="h-3 w-3" /> {t.onsite}
                         </div>
                         <span
                           className={cn(
@@ -158,7 +167,7 @@ export const SLATableBlock: React.FC<Props> = ({
                       </div>
                       <div className="flex flex-col">
                         <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-gray-400">
-                          <TimerReset className="h-3 w-3" /> Target Resolution
+                          <TimerReset className="h-3 w-3" /> {t.resolution}
                         </div>
                         <span
                           className={cn(
