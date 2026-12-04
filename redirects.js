@@ -174,6 +174,22 @@ const redirects = async () => {
       destination: '/service/cloud-backup-solutions-dubai-uae',
       permanent: true,
     },
+    // A third page on the same topic: mobile Search Console shows "cloud
+    // backup dubai" split across it (~34), cloud-backup-dubai-uae (~23) and
+    // cloud-backup-solutions-dubai-uae (~6). It averages position ~35 over
+    // 3 months vs ~13 for the solutions page, so it consolidates there too.
+    // The bare root URL used to reach it via a second hop; point it straight
+    // at the destination.
+    {
+      source: '/service/cloud-backup-and-disaster-recovery',
+      destination: '/service/cloud-backup-solutions-dubai-uae',
+      permanent: true,
+    },
+    {
+      source: '/cloud-backup-and-disaster-recovery',
+      destination: '/service/cloud-backup-solutions-dubai-uae',
+      permanent: true,
+    },
     // Old directory listings link to /contact-us; the real page is /contact.
     {
       source: '/contact-us',
