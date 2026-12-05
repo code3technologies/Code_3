@@ -35,7 +35,7 @@ export const PostHero: React.FC<{
         </div>
 
         <Link
-          href="/posts"
+          href="/posts/page/1"
           className="group inline-flex flex-none items-center gap-2 rounded-full bg-primary_red px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:bg-secondary_red"
         >
           Back

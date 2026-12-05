@@ -201,6 +201,13 @@ const redirects = async () => {
       destination: '/service/microsoft-365-dubai-uae',
       permanent: true,
     },
+    // The old page doc is still published, so its /service/ URL rendered a
+    // stale copy (title "Code 3", outside the sitemap) instead of a redirect.
+    {
+      source: '/service/microsoft-365-and-collaboration-tools',
+      destination: '/service/microsoft-365-dubai-uae',
+      permanent: true,
+    },
     // Flagged as a genuine 404 in Search Console (not an old slug covered by
     // serviceSlugRedirects above) - ELV (Extra Low Voltage) covers CCTV,
     // access control and intercom systems, which live under Security &
