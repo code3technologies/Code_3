@@ -67,7 +67,7 @@ export default async function Post({ params: paramsPromise }: Args) {
       <Breadcrumbs
         items={[
           { name: locale === 'ar' ? 'الرئيسية' : 'Home', href: locale === 'ar' ? '/ar' : '/' },
-          { name: locale === 'ar' ? 'المدونة' : 'Blog', href: (locale === 'ar' ? '/ar' : '') + '/posts' },
+          { name: locale === 'ar' ? 'المدونة' : 'Blog', href: (locale === 'ar' ? '/ar' : '') + '/posts/page/1' },
           { name: post.title },
         ]}
       />
