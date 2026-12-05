@@ -94,6 +94,11 @@ export const generateMeta = async (args: {
           }
         : {}),
     }),
+    // Untranslated /ar pages are English copy in an Arabic shell. Google was
+    // ignoring their canonical and ranking them for English queries in place
+    // of the stronger English URL, so keep them out of the index entirely
+    // (links still followed). They get indexed automatically once translated.
+    ...(locale === 'ar' && !isTranslatedArabic ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: canonicalPath,
       languages: {
