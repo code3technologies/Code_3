@@ -5,7 +5,7 @@ import type { Media, Page, Post, Config } from '../payload-types'
 import { mergeOpenGraph } from './mergeOpenGraph'
 import { getServerSideURL } from './getURL'
 import { getSiteVerification } from './getSiteVerification'
-import { hasArabicTitle, isArabicTranslated } from './arabicTranslation'
+import { isArabicTranslated, isTranslatedArabicDoc } from './arabicTranslation'
 
 const getImageURL = (image?: Media | Config['db']['defaultIDType'] | null) => {
   const serverUrl = getServerSideURL()
@@ -58,8 +58,9 @@ export const generateMeta = async (args: {
   // Most /ar pages still render English content (untranslated fields fall
   // back to English), so they canonicalise to the English URL to avoid
   // duplicates. A page whose Arabic meta title is actually written in Arabic
-  // has been translated, so its /ar URL is canonical for itself.
-  const isTranslatedArabic = locale === 'ar' && hasArabicTitle(doc?.meta?.title)
+  // (and, on service pages, whose banner H1 is Arabic too) has been
+  // translated, so its /ar URL is canonical for itself.
+  const isTranslatedArabic = locale === 'ar' && isTranslatedArabicDoc(doc)
   const canonicalPath = isTranslatedArabic ? arPath : basePath
   // Only list the Arabic alternate when an Arabic version really exists. An
   // untranslated /ar page canonicalises to English, and Google ignores
