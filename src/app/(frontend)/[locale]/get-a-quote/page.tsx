@@ -57,5 +57,8 @@ export function generateMetadata(): Metadata {
     title: 'Get a Free IT AMC Quote | CODE3',
     description:
       'Tell us about your IT environment and get a tailored IT AMC quote from CODE3 — proactive maintenance and support for businesses across Dubai and the UAE.',
+    // A form-only conversion page: keep it out of search results so it never
+    // competes with /service/it-amc-dubai-uae, but let crawlers follow its links.
+    robots: { index: false, follow: true },
   }
 }
