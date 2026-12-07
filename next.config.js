@@ -86,6 +86,14 @@ const nextConfig = {
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
         ],
       },
+      // Any host other than the production domain (Vercel preview/deployment
+      // URLs such as code-3-iota.vercel.app) serves a full copy of the site.
+      // Google was crawling it, so tell crawlers not to index it there.
+      {
+        source: '/:path*',
+        missing: [{ type: 'host', value: 'www.code3.ae' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
     ]
   },
   // Default is 60s. The shared MongoDB Atlas M0 tier this project's build
