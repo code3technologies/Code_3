@@ -26,6 +26,7 @@ import { ComplaintAttachments } from './collections/ComplaintAttachments'
 import { JobApplications } from './collections/JobApplications'
 import { JobApplicationAttachments } from './collections/JobApplicationAttachments'
 import { RegisterComplaint } from './globals/RegisterComplaint'
+import { PsCalculator } from './globals/PsCalculator'
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 
 const filename = fileURLToPath(import.meta.url)
@@ -99,7 +100,7 @@ export default buildConfig({
     JobApplicationAttachments,
   ],
   cors: [getServerSideURL()].filter(Boolean),
-  globals: [Header, Footer, RegisterComplaint],
+  globals: [Header, Footer, RegisterComplaint, PsCalculator],
   localization: {
     locales: [
       { code: 'en', label: 'English' },
