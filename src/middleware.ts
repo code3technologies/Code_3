@@ -42,8 +42,27 @@ const roleFromToken = (token?: string): string | undefined => {
   }
 }
 
+// pscalculator.code3.ae (and pscalculator.localhost for local testing) serves
+// only the PS calculator, from the standalone app/(frontend)/ps-calculator route.
+const isPsCalculatorHost = (host: string | null) => /^pscalculator\./i.test(host ?? '')
+
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
+
+  if (isPsCalculatorHost(request.headers.get('host'))) {
+    if (pathname === '/') {
+      const url = request.nextUrl.clone()
+      url.pathname = '/ps-calculator'
+      return NextResponse.rewrite(url)
+    }
+    // Nothing else of the main site (admin included) is served on the subdomain.
+    return NextResponse.redirect(new URL('/', request.url))
+  }
+
+  // On the main domain the calculator route is not a public page.
+  if (pathname === '/ps-calculator' || pathname.startsWith('/ps-calculator/')) {
+    return new NextResponse(null, { status: 404 })
+  }
 
   // One login for everyone: after signing in on /admin, employees (who have no
   // admin-panel access) are forwarded to their vendor dashboard.

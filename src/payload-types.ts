@@ -120,11 +120,13 @@ export interface Config {
     header: Header;
     footer: Footer;
     'register-complaint': RegisterComplaint;
+    'ps-calculator': PsCalculator;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
     'register-complaint': RegisterComplaintSelect<false> | RegisterComplaintSelect<true>;
+    'ps-calculator': PsCalculatorSelect<false> | PsCalculatorSelect<true>;
   };
   locale: 'en' | 'ar';
   user: User & {
@@ -9804,6 +9806,46 @@ export interface RegisterComplaint {
   createdAt?: string | null;
 }
 /**
+ * Rates and options for the Procurement & Supply calculator at pscalculator.code3.ae. Changes apply on the next calculation.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ps-calculator".
+ */
+export interface PsCalculator {
+  id: string;
+  currency: string;
+  vatPercent?: number | null;
+  showBreakdown?: boolean | null;
+  /**
+   * Each category appears in the dropdown. Day rates are per person, per day.
+   */
+  categories?:
+    | {
+        name: string;
+        technicianRate?: number | null;
+        l1Rate?: number | null;
+        l2Rate?: number | null;
+        l3Rate?: number | null;
+        cablingMode?: ('fixed' | 'percent') | null;
+        cablingValue?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Surcharge % is added on top of labour and cabling (0 for none).
+   */
+  locations?:
+    | {
+        name: string;
+        surchargePercent?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  note?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header_select".
  */
@@ -9914,6 +9956,38 @@ export interface FooterSelect<T extends boolean = true> {
  * via the `definition` "register-complaint_select".
  */
 export interface RegisterComplaintSelect<T extends boolean = true> {
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ps-calculator_select".
+ */
+export interface PsCalculatorSelect<T extends boolean = true> {
+  currency?: T;
+  vatPercent?: T;
+  showBreakdown?: T;
+  categories?:
+    | T
+    | {
+        name?: T;
+        technicianRate?: T;
+        l1Rate?: T;
+        l2Rate?: T;
+        l3Rate?: T;
+        cablingMode?: T;
+        cablingValue?: T;
+        id?: T;
+      };
+  locations?:
+    | T
+    | {
+        name?: T;
+        surchargePercent?: T;
+        id?: T;
+      };
+  note?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
