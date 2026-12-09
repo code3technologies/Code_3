@@ -5,9 +5,10 @@ import { headers as getHeaders } from 'next/headers'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import React from 'react'
-import { Globe, Mail, MapPin, Phone, Search, Tag, User as UserIcon, Building2, Info } from 'lucide-react'
+import { Globe, Mail, MapPin, Phone, Tag, User as UserIcon, Building2, Info } from 'lucide-react'
 import { getPortalUser } from '@/utilities/getPortalUser'
 import { LogoutButton } from './LogoutButton'
+import { VendorSearchBox, type Suggestion } from './VendorSearchBox'
 
 export const dynamic = 'force-dynamic'
 
@@ -86,9 +87,9 @@ export default async function EmployeeDashboard({ searchParams }: Args) {
         })
       : null
 
-  // Browse list (no search yet): every vendor name, for the A-Z directory.
+  // Every vendor name + products: feeds the A-Z directory and the search suggestions.
   const directory =
-    allowed && !query
+    allowed
       ? (
           await payload.find({
             collection: 'vendors',
@@ -123,6 +124,20 @@ export default async function EmployeeDashboard({ searchParams }: Args) {
     const c = name.trim().charAt(0).toUpperCase()
     return c >= 'A' && c <= 'Z' ? c : '#'
   }
+  // Suggestions: vendor names plus each distinct product/brand tag with its vendor count.
+  const productCounts = new Map<string, { label: string; count: number }>()
+  for (const v of directory)
+    for (const t of splitTags(v.products)) {
+      const k = t.toLowerCase()
+      const e = productCounts.get(k)
+      if (e) e.count++
+      else productCounts.set(k, { label: t, count: 1 })
+    }
+  const suggestions: Suggestion[] = [
+    ...directory.map((v) => ({ label: v.name, kind: 'vendor' as const })),
+    ...Array.from(productCounts.values(), (p) => ({ label: p.label, kind: 'product' as const, count: p.count })),
+  ]
+
   const activeLetters = new Set(directory.map((d) => letterOf(d.name)))
   const shown = letter ? directory.filter((d) => letterOf(d.name) === letter) : directory
 
@@ -130,13 +145,12 @@ export default async function EmployeeDashboard({ searchParams }: Args) {
     <div className="container pt-28 pb-24">
       {/* Hero / search band */}
       <section
-        className="relative overflow-hidden rounded-3xl px-6 py-10 text-white shadow-xl sm:px-10 sm:py-12"
+        className="relative rounded-3xl px-6 py-10 text-white shadow-xl sm:px-10 sm:py-12"
         style={{ background: 'linear-gradient(-135deg, #8b0f1f 0%, #d7213c 25%, #2d0e0e 100%)' }}
       >
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/10 blur-2xl"
-        />
+        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl">
+          <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/10 blur-2xl" />
+        </div>
         <div className="relative flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/70">CODE3 Employee Portal</p>
@@ -158,24 +172,7 @@ export default async function EmployeeDashboard({ searchParams }: Args) {
 
         {allowed && (
           <>
-            <form method="GET" action="/employee" className="relative mt-8 flex max-w-3xl gap-2 rounded-full bg-white p-1.5 shadow-lg">
-              <Search aria-hidden className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
-              <input
-                type="search"
-                name="q"
-                defaultValue={query}
-                autoFocus
-                placeholder="Search a vendor, product or brand…"
-                aria-label="Search vendors and products"
-                className="h-12 min-w-0 flex-1 rounded-full bg-transparent pl-11 pr-3 text-gray-900 outline-none placeholder:text-gray-400"
-              />
-              <button
-                type="submit"
-                className="h-12 shrink-0 rounded-full bg-primary_red px-6 font-semibold text-white transition-colors hover:bg-secondary_red sm:px-8"
-              >
-                Search
-              </button>
-            </form>
+            <VendorSearchBox key={query} defaultValue={query} suggestions={suggestions} />
             <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/80">
               <span className="flex items-center gap-2">
                 <Building2 aria-hidden className="h-4 w-4" />
