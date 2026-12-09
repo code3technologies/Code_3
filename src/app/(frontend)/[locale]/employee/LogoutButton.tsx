@@ -6,7 +6,7 @@ export const LogoutButton: React.FC = () => (
     type="button"
     onClick={async () => {
       await fetch('/api/users/logout', { method: 'POST', credentials: 'include' })
-      window.location.href = '/employee/login'
+      window.location.href = '/admin/login'
     }}
     className="rounded-full border border-white/40 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-gray-900"
   >

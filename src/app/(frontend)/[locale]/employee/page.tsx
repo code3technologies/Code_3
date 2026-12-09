@@ -64,7 +64,7 @@ const describe = (label: string, value: string) => {
 export default async function EmployeeDashboard({ searchParams }: Args) {
   const payload = await getPayload({ config: configPromise })
   const user = await getPortalUser(payload, await getHeaders())
-  if (!user) redirect('/employee/login')
+  if (!user) redirect('/admin/login')
 
   const allowed = user.role === 'employee' || user.role === 'admin'
   const { q = '', letter = '' } = await searchParams
