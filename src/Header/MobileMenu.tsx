@@ -290,23 +290,15 @@ export default function MobileMenu({
                     </div>
                   )
                 })}
-                <div className="grid w-full grid-cols-2 gap-3">
-                  {[
-                    { href: '/admin', label: 'Admin Login' },
-                    { href: '/employee/login', label: 'Employee Login' },
-                  ].map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      prefetch={false}
-                      rel="nofollow"
-                      onClick={closeMobileMenu}
-                      className="flex items-center justify-center rounded-full border border-white/30 px-3 py-2.5 text-sm font-semibold text-white"
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                </div>
+                <Link
+                  href="/login"
+                  prefetch={false}
+                  rel="nofollow"
+                  onClick={closeMobileMenu}
+                  className="flex w-full items-center justify-center rounded-full border border-white/30 px-5 py-2.5 text-sm font-semibold text-white"
+                >
+                  Login
+                </Link>
                 {cartItems.length > 0 && (
                   <button
                     onClick={() => {

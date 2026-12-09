@@ -21,7 +21,8 @@ export const LoginForm: React.FC = () => {
         setError('Incorrect email or password.')
         return
       }
-      window.location.href = '/employee'
+      // The server checks the account's role and redirects (admin -> /admin, employee -> /employee).
+      window.location.href = '/api/login-redirect'
     } catch {
       setError('Could not reach the server. Please try again.')
     } finally {
