@@ -26,7 +26,7 @@ export const Complaints: CollectionConfig = {
 
       return false
     },
-    create: async ({ req }) => req.user !== undefined,
+    create: async ({ req }) => Boolean(req.user) && req.user?.role !== 'employee',
     update: isAdmin,
     delete: isAdmin,
   },

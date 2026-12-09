@@ -1,4 +1,5 @@
 import type { GlobalConfig } from 'payload'
+import { isAdmin } from '@/access/isAdmin'
 
 import { revalidateHeader } from './hooks/revalidateHeader'
 import { linkGroup } from '@/fields/linkGroup'
@@ -7,6 +8,7 @@ export const Header: GlobalConfig = {
   slug: 'header',
   access: {
     read: () => true,
+    update: isAdmin,
   },
   admin: {
     hidden: ({ user }) => user?.role !== 'admin',

@@ -9,8 +9,8 @@ export const RegisterComplaint: GlobalConfig = {
     hideAPIURL: true,
   },
   access: {
-    read: async ({ req }) => req.user !== undefined,
-    update: async ({ req }) => req.user !== undefined,
+    read: async ({ req }) => Boolean(req.user) && req.user?.role !== 'employee',
+    update: async ({ req }) => Boolean(req.user) && req.user?.role !== 'employee',
   },
   fields: [
     {

@@ -4,8 +4,9 @@ import type { User } from '@/payload-types'
 
 type isAuthenticated = (args: AccessArgs<User>) => boolean
 
-// Signed-in CMS users. Employees are excluded: their account only unlocks the
-// vendor search dashboard at /employee, never content or user management.
+// Content and settings management: admins only. This used to allow any
+// signed-in user, which let client accounts create/edit/delete pages, posts,
+// media and users through the REST API (the admin panel merely hid the menus).
 export const authenticated: isAuthenticated = ({ req: { user } }) => {
-  return Boolean(user) && user?.role !== 'employee'
+  return user?.role === 'admin'
 }

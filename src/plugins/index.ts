@@ -29,6 +29,7 @@ export const plugins: Plugin[] = [
   redirectsPlugin({
     collections: ['pages', 'posts'],
     overrides: {
+      access: { create: isAdmin, update: isAdmin, delete: isAdmin },
       admin: {
         hidden: ({ user }) => user?.role !== 'admin',
       },
@@ -65,6 +66,7 @@ export const plugins: Plugin[] = [
       upload: true,
     },
     formOverrides: {
+      access: { create: isAdmin, update: isAdmin, delete: isAdmin },
       admin: {
         hidden: ({ user }) => user?.role !== 'admin',
       },
@@ -317,6 +319,7 @@ export const plugins: Plugin[] = [
     collections: ['posts', 'pages', 'devices'],
     beforeSync: beforeSyncWithSearch,
     searchOverrides: {
+      access: { update: isAdmin, delete: isAdmin },
       admin: {
         hidden: ({ user }) => user?.role !== 'admin',
       },
