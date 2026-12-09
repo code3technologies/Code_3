@@ -393,6 +393,13 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({
 
           <div className="hidden lg:flex flex-shrink-0 items-center gap-3">
             <LocaleToggle />
+            <a
+              href="/admin"
+              rel="nofollow"
+              className="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-full border border-foreground bg-background px-5 text-sm font-semibold text-foreground transition-colors duration-300 hover:border-primary_red hover:text-primary_red"
+            >
+              Login
+            </a>
             {links && links.length > 0 && (
               <div className="flex gap-4 items-center">
                 {links.map(({ link }, i) => {
