@@ -6,6 +6,6 @@ import type React from 'react'
 // on the internal employee portal it only covers the dashboard controls.
 export function HideOnEmployeePortal({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || ''
-  if (/^\/(ar\/)?(employee|login)(\/|$)/.test(pathname)) return null
+  if (/^\/(ar\/)?employee(\/|$)/.test(pathname)) return null
   return <>{children}</>
 }

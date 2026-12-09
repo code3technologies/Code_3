@@ -291,7 +291,7 @@ export default function MobileMenu({
                   )
                 })}
                 <Link
-                  href="/login"
+                  href="/admin"
                   prefetch={false}
                   rel="nofollow"
                   onClick={closeMobileMenu}

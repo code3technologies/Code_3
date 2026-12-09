@@ -26,8 +26,34 @@ const goneResponse = (isArabic: boolean) =>
     { status: 410, headers: { 'content-type': 'text/html; charset=utf-8' } },
   )
 
+// Admin-panel pages an employee may still need (signing in or out, password reset).
+const ADMIN_AUTH_PAGES = /^\/admin\/(login|logout|logout-inactivity|forgot|reset|create-first-user)(\/|$)/
+
+// Reads the role from the Payload login token without verifying it. Only used
+// to pick where to send someone; every page still checks access server-side.
+const roleFromToken = (token?: string): string | undefined => {
+  try {
+    const part = token?.split('.')[1]
+    if (!part) return undefined
+    const b64 = part.replace(/-/g, '+').replace(/_/g, '/')
+    return JSON.parse(atob(b64.padEnd(Math.ceil(b64.length / 4) * 4, '=')))?.role
+  } catch {
+    return undefined
+  }
+}
+
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
+
+  // One login for everyone: after signing in on /admin, employees (who have no
+  // admin-panel access) are forwarded to their vendor dashboard.
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+    const role = roleFromToken(request.cookies.get('payload-token')?.value)
+    if (role === 'employee' && !ADMIN_AUTH_PAGES.test(pathname)) {
+      return NextResponse.redirect(new URL('/employee', request.url))
+    }
+    return NextResponse.next()
+  }
 
   // The preview tree is an internal rewrite target only, never a real
   // external URL - refuse direct hits outright.
@@ -42,7 +68,7 @@ export function middleware(request: NextRequest) {
   if (GONE_PATHS.has(rest.replace(/\/$/, ''))) return goneResponse(isArabic)
 
   const hasBypassCookie = request.cookies.has('__prerender_bypass')
-  const isPortal = rest === '/login' || rest === '/employee' || rest.startsWith('/employee/')
+  const isPortal = rest === '/employee' || rest.startsWith('/employee/')
   const base = hasBypassCookie && !isPortal ? `/${PREVIEW_SEGMENT}` : ''
 
   const url = request.nextUrl.clone()
@@ -52,5 +78,9 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!api|admin|_next|next/|favicon\\.ico|robots\\.txt|sitemap|.*\\..*).*)'],
+  matcher: [
+    '/((?!api|admin|_next|next/|favicon\\.ico|robots\\.txt|sitemap|.*\\..*).*)',
+    '/admin',
+    '/admin/:path*',
+  ],
 }

@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 
-// Kept so old bookmarks still work: there is one shared login page now.
+// Kept so old bookmarks still work: everyone signs in on the admin login page,
+// and employees are forwarded from there to /employee (see middleware).
 export default function EmployeeLoginRedirect() {
-  redirect('/login')
+  redirect('/admin/login')
 }

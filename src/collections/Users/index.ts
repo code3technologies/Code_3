@@ -104,6 +104,9 @@ export const Users: CollectionConfig = {
     {
       name: 'role',
       type: 'select',
+      // In the login token so the middleware can route employees to /employee
+      // without a database call. Routing only: access is still enforced server-side.
+      saveToJWT: true,
       required: true,
       defaultValue: 'client',
       options: [
