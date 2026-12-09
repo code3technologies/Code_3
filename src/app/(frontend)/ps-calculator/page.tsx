@@ -1,11 +1,11 @@
 import React from 'react'
-import { getPsOptions, MAX_DAYS, MAX_PEOPLE, PS_ROLES } from '@/utilities/psCalculator'
+import { getPsOptions, MAX_DAYS, MAX_PEOPLE, MAX_POINTS, PS_ROLES } from '@/utilities/psCalculator'
 import { PsCalculatorForm } from './PsCalculatorForm'
 
 export const dynamic = 'force-dynamic'
 
 export default async function PsCalculatorPage() {
-  const { categories, locations } = await getPsOptions()
+  const { categories, locations, cablingTypes } = await getPsOptions()
 
   return (
     <main className="relative">
@@ -31,6 +31,8 @@ export default async function PsCalculatorPage() {
           <PsCalculatorForm
             categories={categories}
             locations={locations}
+            cablingTypes={cablingTypes}
+            maxPoints={MAX_POINTS}
             roles={PS_ROLES.map(({ key, label, min }) => ({ key, label, min }))}
             maxPeople={MAX_PEOPLE}
             maxDays={MAX_DAYS}

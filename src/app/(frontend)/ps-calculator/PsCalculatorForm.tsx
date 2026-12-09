@@ -20,9 +20,11 @@ type Result = {
 type Props = {
   categories: string[]
   locations: string[]
+  cablingTypes: string[]
   roles: Role[]
   maxPeople: number
   maxDays: number
+  maxPoints: number
 }
 
 const fieldCls =
@@ -31,7 +33,15 @@ const labelCls = 'mb-1.5 block text-sm font-medium text-slate-700'
 
 const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i)
 
-export function PsCalculatorForm({ categories, locations, roles, maxPeople, maxDays }: Props) {
+export function PsCalculatorForm({
+  categories,
+  locations,
+  cablingTypes,
+  roles,
+  maxPeople,
+  maxDays,
+  maxPoints,
+}: Props) {
   const initialStaff = () =>
     Object.fromEntries(roles.map((r) => [r.key, { count: r.min, days: r.min ? 1 : 0 }])) as Record<
       Role['key'],
@@ -41,6 +51,7 @@ export function PsCalculatorForm({ categories, locations, roles, maxPeople, maxD
   const [category, setCategory] = useState('')
   const [cabling, setCabling] = useState<'' | 'yes' | 'no'>('')
   const [location, setLocation] = useState('')
+  const [points, setPoints] = useState<Record<string, number>>({})
   const [staff, setStaff] = useState(initialStaff)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -62,12 +73,20 @@ export function PsCalculatorForm({ categories, locations, roles, maxPeople, maxD
       setError('Please choose a category, cabling and location.')
       return
     }
+    const cablingRows =
+      cabling === 'yes'
+        ? cablingTypes.map((type) => ({ type, points: points[type] || 0 })).filter((r) => r.points > 0)
+        : []
+    if (cabling === 'yes' && !cablingRows.length) {
+      setError('Enter the number of points for at least one cabling type.')
+      return
+    }
     setLoading(true)
     try {
       const res = await fetch('/api/ps-calculator', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ category, cabling: cabling === 'yes', location, staff }),
+        body: JSON.stringify({ category, cabling: cablingRows, location, staff }),
       })
       const data = await res.json()
       if (!data.ok) setError(data.error || 'Could not calculate. Please try again.')
@@ -83,6 +102,7 @@ export function PsCalculatorForm({ categories, locations, roles, maxPeople, maxD
     setCategory('')
     setCabling('')
     setLocation('')
+    setPoints({})
     setStaff(initialStaff())
     setResult(null)
     setError('')
@@ -130,6 +150,35 @@ export function PsCalculatorForm({ categories, locations, roles, maxPeople, maxD
             </select>
           </div>
         </div>
+
+        {cabling === 'yes' && cablingTypes.length > 0 && (
+          <>
+            <h2 className="mb-3 mt-8 text-sm font-semibold uppercase tracking-wider text-slate-500">Cabling</h2>
+            <div className="divide-y divide-slate-100 rounded-xl border border-slate-200">
+              {cablingTypes.map((type, i) => (
+                <div key={type} className="grid grid-cols-[1fr_130px] items-end gap-3 p-4">
+                  <div className="pb-2.5 text-sm font-medium">{type}</div>
+                  <div>
+                    <label htmlFor={`ps-cable-${i}`} className="mb-1 block text-xs text-slate-500">
+                      No. of points
+                    </label>
+                    <input
+                      id={`ps-cable-${i}`}
+                      type="number"
+                      inputMode="numeric"
+                      min={0}
+                      max={maxPoints}
+                      placeholder="0"
+                      className={fieldCls}
+                      value={points[type] || ''}
+                      onChange={(e) => setPoints((p) => ({ ...p, [type]: Number(e.target.value) }))}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
 
         <h2 className="mb-3 mt-8 text-sm font-semibold uppercase tracking-wider text-slate-500">Manpower</h2>
         <div className="divide-y divide-slate-100 rounded-xl border border-slate-200">
