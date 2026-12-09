@@ -75,6 +75,7 @@ export interface Config {
     categories: Category;
     devices: Device;
     users: User;
+    vendors: Vendor;
     complaints: Complaint;
     'complaint-attachments': ComplaintAttachment;
     'job-applications': JobApplication;
@@ -98,6 +99,7 @@ export interface Config {
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     devices: DevicesSelect<false> | DevicesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    vendors: VendorsSelect<false> | VendorsSelect<true>;
     complaints: ComplaintsSelect<false> | ComplaintsSelect<true>;
     'complaint-attachments': ComplaintAttachmentsSelect<false> | ComplaintAttachmentsSelect<true>;
     'job-applications': JobApplicationsSelect<false> | JobApplicationsSelect<true>;
@@ -631,7 +633,7 @@ export interface User {
    * Author's LinkedIn profile - linked from blog post author schema. Optional.
    */
   linkedinUrl?: string | null;
-  role: 'admin' | 'client';
+  role: 'admin' | 'client' | 'employee';
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -5373,6 +5375,25 @@ export interface Device {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "vendors".
+ */
+export interface Vendor {
+  id: string;
+  name: string;
+  products?: string | null;
+  details?:
+    | {
+        label?: string | null;
+        value?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  searchText?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "complaints".
  */
 export interface Complaint {
@@ -5697,6 +5718,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'users';
         value: string | User;
+      } | null)
+    | ({
+        relationTo: 'vendors';
+        value: string | Vendor;
       } | null)
     | ({
         relationTo: 'complaints';
@@ -9276,6 +9301,24 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "vendors_select".
+ */
+export interface VendorsSelect<T extends boolean = true> {
+  name?: T;
+  products?: T;
+  details?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  searchText?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

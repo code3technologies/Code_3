@@ -1,5 +1,6 @@
 import type { CollectionConfig, PayloadRequest } from 'payload'
 import { authenticated } from '../../access/authenticated'
+import { adminOrSelf } from '../../access/adminOrSelf'
 
 // Match Payload’s expected structure
 interface ForgotPasswordArgs {
@@ -14,12 +15,13 @@ interface ForgotPasswordArgs {
 export const Users: CollectionConfig = {
   slug: 'users',
   access: {
-    admin: authenticated,
+    // Employees sign in only for the /employee vendor dashboard - no admin panel.
+    admin: ({ req: { user } }) => Boolean(user) && user?.role !== 'employee',
     create: authenticated,
     delete: authenticated,
-    read: () => true,
-    update: authenticated,
-    unlock: () => true,
+    read: adminOrSelf,
+    update: adminOrSelf,
+    unlock: authenticated,
   },
   admin: {
     defaultColumns: ['name', 'email', 'role'],
@@ -107,6 +109,7 @@ export const Users: CollectionConfig = {
       options: [
         { label: 'Admin', value: 'admin' },
         { label: 'Client', value: 'client' },
+        { label: 'Employee (vendor search only)', value: 'employee' },
       ],
       admin: { position: 'sidebar' },
       access: {

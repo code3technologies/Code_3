@@ -23,7 +23,7 @@ export const JobApplicationAttachments: CollectionConfig = {
     // Resumes are personal data: only logged-in admins can list or open them.
     // Applicants upload anonymously (create), and Payload still returns the
     // new document's id from create without read access.
-    read: ({ req }) => Boolean(req.user),
+    read: isAdmin,
     create: () => true,
     update: isAdmin,
     delete: isAdmin,

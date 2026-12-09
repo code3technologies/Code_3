@@ -17,6 +17,7 @@ import { PreviewComponent as PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860 }
 import { SlugComponent as SlugComponent_92cc057d0a2abb4f6cf0307edf59f986 } from '@/fields/slug/SlugComponent'
 import { HorizontalRuleFeatureClient as HorizontalRuleFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BlocksFeatureClient as BlocksFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { VendorImport as VendorImport_de9493febc93b1480c94dd6c18607640 } from '@/components/VendorImport'
 import { default as default_0dbcafd9c980d6054f1cb35c0a8d40c8 } from 'src/collections/Complaints/SubmissionDataField'
 import { default as default_a0ba5ab4b48b82ee0aca92f73f7c393c } from 'src/collections/Complaints/AttachmentsField'
 import { SubmissionDataView as SubmissionDataView_efe517d13293ddb1da4fb16ae850ad3b } from 'src/collections/Enquiries/SubmissionDataView'
@@ -48,6 +49,7 @@ export const importMap = {
   "@/fields/slug/SlugComponent#SlugComponent": SlugComponent_92cc057d0a2abb4f6cf0307edf59f986,
   "@payloadcms/richtext-lexical/client#HorizontalRuleFeatureClient": HorizontalRuleFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BlocksFeatureClient": BlocksFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "@/components/VendorImport#VendorImport": VendorImport_de9493febc93b1480c94dd6c18607640,
   "src/collections/Complaints/SubmissionDataField#default": default_0dbcafd9c980d6054f1cb35c0a8d40c8,
   "src/collections/Complaints/AttachmentsField#default": default_a0ba5ab4b48b82ee0aca92f73f7c393c,
   "src/collections/Enquiries/SubmissionDataView#SubmissionDataView": SubmissionDataView_efe517d13293ddb1da4fb16ae850ad3b,

@@ -13,6 +13,7 @@ import { CMSLink } from '@/components/Link'
 import { CalendlyButton } from './CalendlyButton'
 import { useDeviceCart } from '@/providers/DeviceCart'
 import { LocaleToggle } from './LocaleToggle'
+import { LoginMenu } from './LoginMenu'
 import { HeaderSearchBox } from './HeaderSearchBox'
 import type {
   NavigationItem,
@@ -393,14 +394,7 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({
 
           <div className="hidden lg:flex flex-shrink-0 items-center gap-3">
             <LocaleToggle />
-            <Link
-              href="/admin"
-              prefetch={false}
-              rel="nofollow"
-              className="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-full border border-foreground bg-background px-5 text-sm font-semibold text-foreground transition-colors duration-300 hover:border-primary_red hover:text-primary_red"
-            >
-              Login
-            </Link>
+            <LoginMenu />
             {links && links.length > 0 && (
               <div className="flex gap-4 items-center">
                 {links.map(({ link }, i) => {

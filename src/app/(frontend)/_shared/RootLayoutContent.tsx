@@ -22,6 +22,7 @@ import { caMechano, notoSansArabic, openSauceSans } from '@/fonts'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
 import { PhoneButton } from '@/components/PhoneButton'
 import { SocialRailButtons } from '@/components/SocialRailButtons'
+import { HideOnEmployeePortal } from '@/components/HideOnEmployeePortal'
 import { LocaleLinkGuard } from '@/components/LocaleLinkGuard'
 import { TrackedContactLinks } from '@/components/TrackedContactLinks'
 import { CartDrawer } from '@/components/DeviceCatalog/CartDrawer'
@@ -111,9 +112,11 @@ export async function RootLayoutContent({
           <Header locale={locale} />
           {children}
           <Footer locale={locale} />
-          <PhoneButton />
-          <WhatsAppButton />
-          <SocialRailButtons socialLinks={footer?.socialLinks} />
+          <HideOnEmployeePortal>
+            <PhoneButton />
+            <WhatsAppButton />
+            <SocialRailButtons socialLinks={footer?.socialLinks} />
+          </HideOnEmployeePortal>
           <CartDrawer />
         </Providers>
       </body>

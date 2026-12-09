@@ -42,7 +42,8 @@ export function middleware(request: NextRequest) {
   if (GONE_PATHS.has(rest.replace(/\/$/, ''))) return goneResponse(isArabic)
 
   const hasBypassCookie = request.cookies.has('__prerender_bypass')
-  const base = hasBypassCookie ? `/${PREVIEW_SEGMENT}` : ''
+  const isPortal = rest === '/employee' || rest.startsWith('/employee/')
+  const base = hasBypassCookie && !isPortal ? `/${PREVIEW_SEGMENT}` : ''
 
   const url = request.nextUrl.clone()
   url.pathname = `${base}/${locale}${rest === '/' ? '' : rest}`
