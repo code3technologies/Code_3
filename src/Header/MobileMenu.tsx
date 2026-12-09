@@ -290,6 +290,14 @@ export default function MobileMenu({
                     </div>
                   )
                 })}
+                <a
+                  href="/admin"
+                  rel="nofollow"
+                  onClick={closeMobileMenu}
+                  className="flex w-full items-center justify-center rounded-full border border-white/30 px-5 py-2.5 text-sm font-semibold text-white"
+                >
+                  Login
+                </a>
                 {cartItems.length > 0 && (
                   <button
                     onClick={() => {
