@@ -19,15 +19,16 @@ type Category = {
   l1Rate?: number | null
   l2Rate?: number | null
   l3Rate?: number | null
-  cablingMode?: 'fixed' | 'percent' | null
-  cablingValue?: number | null
 }
+
+export const MAX_POINTS = 10000
 
 type Settings = {
   currency?: string | null
   vatPercent?: number | null
   showBreakdown?: boolean | null
   categories?: Category[] | null
+  cablingTypes?: { name: string; ratePerPoint?: number | null }[] | null
   locations?: { name: string; surchargePercent?: number | null }[] | null
   note?: string | null
 }
@@ -48,12 +49,14 @@ export async function getPsOptions() {
   return {
     categories: (s.categories ?? []).map((c) => c.name).filter(Boolean),
     locations: (s.locations ?? []).map((l) => l.name).filter(Boolean),
+    cablingTypes: (s.cablingTypes ?? []).map((c) => c.name).filter(Boolean),
   }
 }
 
 export type PsInput = {
   category: string
-  cabling: boolean
+  // Points per cabling type; empty when no cabling is needed.
+  cabling: { type: string; points: number }[]
   location: string
   staff: Record<PsRole, { count: number; days: number }>
 }
@@ -97,7 +100,18 @@ export function parsePsInput(body: unknown): PsInput | string {
   }
   if (typeof b.category !== 'string' || !b.category) return 'Choose a category.'
   if (typeof b.location !== 'string' || !b.location) return 'Choose a location.'
-  return { category: b.category, location: b.location, cabling: b.cabling === true, staff }
+
+  const cabling: PsInput['cabling'] = []
+  if (b.cabling !== undefined && b.cabling !== null) {
+    if (!Array.isArray(b.cabling)) return 'Invalid cabling details.'
+    for (const row of b.cabling as { type?: unknown; points?: unknown }[]) {
+      if (typeof row?.type !== 'string' || !row.type) return 'Invalid cabling type.'
+      const points = toInt(row.points, 0, MAX_POINTS)
+      if (points === null) return `Enter the number of points for ${row.type} (0-${MAX_POINTS}).`
+      if (points > 0) cabling.push({ type: row.type, points })
+    }
+  }
+  return { category: b.category, location: b.location, cabling, staff }
 }
 
 export async function calculatePs(input: PsInput): Promise<PsResult> {
@@ -122,11 +136,16 @@ export async function calculatePs(input: PsInput): Promise<PsResult> {
   }
 
   let subtotal = labour
-  if (input.cabling) {
-    const value = Number(category.cablingValue) || 0
-    const amount = round2(category.cablingMode === 'percent' ? (labour * value) / 100 : value)
+  for (const { type, points } of input.cabling) {
+    const cable = (s.cablingTypes ?? []).find((c) => c.name === type)
+    if (!cable) return { ok: false, error: `Unknown cabling type: ${type}.` }
+    const rate = Number(cable.ratePerPoint)
+    if (!Number.isFinite(rate) || rate <= 0) {
+      return { ok: false, error: `The rate for ${cable.name} is not set up yet. Please contact CODE3.` }
+    }
+    const amount = round2(points * rate)
     subtotal += amount
-    lines.push({ label: 'Cabling', detail: 'Included', amount })
+    lines.push({ label: cable.name, detail: `${points} point${points === 1 ? '' : 's'}`, amount })
   }
 
   const surchargePct = Number(location.surchargePercent) || 0

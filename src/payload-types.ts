@@ -9826,8 +9826,16 @@ export interface PsCalculator {
         l1Rate?: number | null;
         l2Rate?: number | null;
         l3Rate?: number | null;
-        cablingMode?: ('fixed' | 'percent') | null;
-        cablingValue?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Shown when the visitor answers Yes to "Is cabling needed?". Cost = number of points × rate per point.
+   */
+  cablingTypes?:
+    | {
+        name: string;
+        ratePerPoint?: number | null;
         id?: string | null;
       }[]
     | null;
@@ -9976,8 +9984,13 @@ export interface PsCalculatorSelect<T extends boolean = true> {
         l1Rate?: T;
         l2Rate?: T;
         l3Rate?: T;
-        cablingMode?: T;
-        cablingValue?: T;
+        id?: T;
+      };
+  cablingTypes?:
+    | T
+    | {
+        name?: T;
+        ratePerPoint?: T;
         id?: T;
       };
   locations?:

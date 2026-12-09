@@ -71,23 +71,30 @@ export const PsCalculator: GlobalConfig = {
             rateField('l3Rate', 'L3 Engineer / day'),
           ],
         },
+      ],
+    },
+    {
+      name: 'cablingTypes',
+      label: 'Cabling types',
+      type: 'array',
+      admin: {
+        description:
+          'Shown when the visitor answers Yes to "Is cabling needed?". Cost = number of points × rate per point.',
+      },
+      defaultValue: [
+        'Cat6 Data Cabling',
+        'Cat6A Data Cabling',
+        'Fibre Optic Cabling',
+        'Speaker Cabling',
+      ].map((name) => ({ name })),
+      fields: [
         {
           type: 'row',
           fields: [
+            { name: 'name', type: 'text', required: true, admin: { width: '50%' } },
             {
-              name: 'cablingMode',
-              label: 'Cabling charged as',
-              type: 'select',
-              defaultValue: 'fixed',
-              options: [
-                { label: 'Fixed amount', value: 'fixed' },
-                { label: '% of labour cost', value: 'percent' },
-              ],
-              admin: { width: '50%' },
-            },
-            {
-              name: 'cablingValue',
-              label: 'Cabling amount or %',
+              name: 'ratePerPoint',
+              label: 'Rate per point',
               type: 'number',
               min: 0,
               admin: { width: '50%' },
@@ -101,8 +108,7 @@ export const PsCalculator: GlobalConfig = {
       label: 'Locations',
       type: 'array',
       minRows: 1,
-      admin: { description: 'Surcharge % is added on top of labour and cabling (0 for none).' },
-      defaultValue: [
+      admin: { description: 'Surcharge % is added on top of labour and cabling (0 for none).' },      defaultValue: [
         'Dubai',
         'Abu Dhabi',
         'Sharjah',
