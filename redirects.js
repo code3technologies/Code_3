@@ -271,8 +271,10 @@ const redirects = async () => {
   // Next.js redirects run before middleware, so the /ar/ copies of the legacy
   // URLs above don't match them - they fell through to the [slug] page's own
   // service-page redirect and landed on /ar/service/<old-slug> (a 404).
-  // Mirror each legacy redirect for the Arabic locale explicitly.
-  const arabicLegacyPageRedirects = legacyPageRedirects.map(({ source, destination, permanent }) => ({
+  // Mirror each legacy redirect for the Arabic locale explicitly. The old
+  // service slugs need the same treatment: Search Console reported
+  // /ar/service/data-recovery-dubai-uae as a 404 while the English URL 308s.
+  const arabicLegacyPageRedirects = [...serviceSlugRedirects, ...legacyPageRedirects].map(({ source, destination, permanent }) => ({
     source: `/ar${source}`,
     destination: `/ar${destination}`,
     permanent,
