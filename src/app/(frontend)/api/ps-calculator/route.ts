@@ -1,9 +1,14 @@
 import { NextResponse } from 'next/server'
 import { calculatePs, parsePsInput } from '@/utilities/psCalculator'
+import { getPsStaffUser } from '@/utilities/psCalculatorAccess'
 
 export const dynamic = 'force-dynamic'
 
 export async function POST(request: Request) {
+  if (!(await getPsStaffUser(request.headers))) {
+    return NextResponse.json({ ok: false, error: 'Please sign in again.' }, { status: 401 })
+  }
+
   let body: unknown
   try {
     body = await request.json()
