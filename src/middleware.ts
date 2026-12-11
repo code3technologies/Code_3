@@ -50,9 +50,9 @@ export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
 
   if (isPsCalculatorHost(request.headers.get('host'))) {
-    if (pathname === '/') {
+    if (pathname === '/' || pathname === '/login') {
       const url = request.nextUrl.clone()
-      url.pathname = '/ps-calculator'
+      url.pathname = pathname === '/' ? '/ps-calculator' : '/ps-calculator/login'
       return NextResponse.rewrite(url)
     }
     // Nothing else of the main site (admin included) is served on the subdomain.

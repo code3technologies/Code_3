@@ -166,6 +166,11 @@ export function PsCalculatorForm({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ category, cabling: cablingRows, location, staff }),
       })
+      // Session expired or signed out in another tab: back to the login page.
+      if (res.status === 401) {
+        window.location.href = '/login'
+        return
+      }
       const data = await res.json()
       if (!data.ok) setError(data.error || 'Could not calculate. Please try again.')
       else setResult(data)

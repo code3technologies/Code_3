@@ -1,11 +1,19 @@
 import React from 'react'
+import { headers as getHeaders } from 'next/headers'
+import { redirect } from 'next/navigation'
 import { Clock, MapPin, Layers } from 'lucide-react'
 import { getPsOptions, MAX_DAYS, MAX_PEOPLE, MAX_POINTS, PS_ROLES } from '@/utilities/psCalculator'
+import { getPsStaffUser } from '@/utilities/psCalculatorAccess'
 import { PsCalculatorForm } from './PsCalculatorForm'
+import { PsLogoutButton } from './PsLogoutButton'
 
 export const dynamic = 'force-dynamic'
 
 export default async function PsCalculatorPage() {
+  // Staff only: anyone not signed in as an admin or employee goes to the login page.
+  const user = await getPsStaffUser(await getHeaders())
+  if (!user) redirect('/login')
+
   const { categories, locations, cablingTypes } = await getPsOptions()
 
   return (
@@ -32,12 +40,10 @@ export default async function PsCalculatorPage() {
           <a href="https://www.code3.ae" className="font-mechano text-2xl tracking-wide">
             CODE3
           </a>
-          <a
-            href="https://www.code3.ae/contact"
-            className="rounded-full border border-white/20 px-4 py-2 text-sm font-medium text-white/90 transition hover:border-white/40 hover:bg-white/5"
-          >
-            Contact us
-          </a>
+          <div className="flex items-center gap-3">
+            <span className="hidden text-sm text-white/60 sm:inline">{user.name || user.email}</span>
+            <PsLogoutButton />
+          </div>
         </header>
 
         <section className="pb-10 pt-6 md:pb-14 md:pt-10">
