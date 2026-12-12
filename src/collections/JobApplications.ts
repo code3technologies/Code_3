@@ -83,14 +83,14 @@ export const JobApplications: CollectionConfig = {
               await hrTransporter.sendMail({
                 from: hrFrom,
                 to: 'hr@code3.ae',
-                subject: `Job Application - ${doc.jobTitle}`,
+                subject: `Job Application: ${doc.jobTitle} - ${doc.name}`,
                 html: adminEmailHTML,
               })
             } else {
               await req.payload.sendEmail({
                 from: hrFrom,
                 to: 'hr@code3.ae',
-                subject: `Job Application - ${doc.jobTitle}`,
+                subject: `Job Application: ${doc.jobTitle} - ${doc.name}`,
                 html: adminEmailHTML,
               })
             }
