@@ -13,6 +13,7 @@ import { unstable_cache } from 'next/cache'
 import type { Locale } from '@/utilities/getLocale'
 import { hasPublishedCaseStudies } from '@/utilities/getCaseStudies'
 import { NewsletterSignup } from '@/components/NewsletterSignup'
+import { ContactEmailLink } from '@/components/ContactEmailLink'
 import { isAreaVariantSlug } from '@/utilities/isAreaVariantPage'
 
 interface ServicePageData {
@@ -254,9 +255,10 @@ export async function Footer({ locale }: { locale: Locale }) {
             <MailIcon />
             <div className="text-sm">
               <div className="font-semibold">Mail Us</div>
-              <a href={`mailto:${contactInfo?.email}`} className="text-white/90 hover:text-white transition-colors">
-                {contactInfo?.email}
-              </a>
+              <ContactEmailLink
+                email={contactInfo?.email || ''}
+                className="text-white/90 hover:text-white transition-colors"
+              />
             </div>
           </div>
           <div className="flex items-start gap-3 lg:ps-6">
