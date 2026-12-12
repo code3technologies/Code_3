@@ -2,6 +2,7 @@ import React from 'react'
 import { getCachedGlobal } from '@/utilities/getGlobals'
 import type { Locale } from '@/utilities/getLocale'
 import type { Footer } from '@/payload-types'
+import { ContactEmailLink } from '@/components/ContactEmailLink'
 
 function PhoneIcon() {
   return (
@@ -57,13 +58,12 @@ export async function TopBar({ locale }: { locale: Locale }) {
             </a>
           )}
           {email && (
-            <a
-              href={`mailto:${email}`}
+            <ContactEmailLink
+              email={email}
               className="flex items-center gap-1.5 whitespace-nowrap text-white/85 transition-colors hover:text-white"
             >
               <MailIcon />
-              {email}
-            </a>
+            </ContactEmailLink>
           )}
           {hoursText && (
             <span className="hidden items-center gap-1.5 whitespace-nowrap text-white/85 sm:flex">
