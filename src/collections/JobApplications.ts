@@ -56,7 +56,7 @@ export const JobApplications: CollectionConfig = {
               : null
 
             const adminEmailHTML = generateEmailHTML({
-              headline: 'New Job Application',
+              headline: `Job Application - ${doc.jobTitle}`,
               content: `
                 <h2>New Application Received</h2>
                 <p>A new application was submitted for: <strong>${doc.jobTitle}</strong></p>
@@ -83,14 +83,14 @@ export const JobApplications: CollectionConfig = {
               await hrTransporter.sendMail({
                 from: hrFrom,
                 to: 'hr@code3.ae',
-                subject: `New Application: ${doc.jobTitle} - ${doc.name}`,
+                subject: `Job Application - ${doc.jobTitle}`,
                 html: adminEmailHTML,
               })
             } else {
               await req.payload.sendEmail({
                 from: hrFrom,
                 to: 'hr@code3.ae',
-                subject: `New Application: ${doc.jobTitle} - ${doc.name}`,
+                subject: `Job Application - ${doc.jobTitle}`,
                 html: adminEmailHTML,
               })
             }
