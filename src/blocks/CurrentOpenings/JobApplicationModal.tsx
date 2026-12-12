@@ -13,7 +13,10 @@ type FormValues = {
   employmentStatus: string
 }
 
-const MAX_FILE_SIZE = 10 * 1024 * 1024
+// Vercel rejects request bodies over 4.5MB (HTTP 413) before they reach Payload,
+// so keep the limit below that.
+const MAX_FILE_SIZE = 4 * 1024 * 1024
+const FILE_TOO_LARGE = 'File exceeds 4MB limit. Please upload a smaller PDF, DOC, or DOCX.'
 const ALLOWED_TYPES = [
   'application/pdf',
   'application/msword',
@@ -22,7 +25,7 @@ const ALLOWED_TYPES = [
 
 function validateFile(file: File): string | null {
   if (!ALLOWED_TYPES.includes(file.type)) return 'Please upload a PDF, DOC, or DOCX file.'
-  if (file.size > MAX_FILE_SIZE) return 'File exceeds 10MB limit.'
+  if (file.size > MAX_FILE_SIZE) return FILE_TOO_LARGE
   return null
 }
 
@@ -33,6 +36,7 @@ async function uploadFile(file: File): Promise<string> {
     method: 'POST',
     body: formData,
   })
+  if (res.status === 413) throw new Error(FILE_TOO_LARGE)
   if (!res.ok) throw new Error('Upload failed')
   const json = await res.json()
   return json.doc.id
@@ -105,8 +109,12 @@ export function JobApplicationModal({ jobTitle, onClose }: { jobTitle: string; o
 
         setIsLoading(false)
         setSubmitted(true)
-      } catch {
-        setError('Something went wrong. Please try again.')
+      } catch (err) {
+        setError(
+          err instanceof Error && err.message === FILE_TOO_LARGE
+            ? FILE_TOO_LARGE
+            : 'Something went wrong. Please try again.',
+        )
         setIsLoading(false)
       }
     },
@@ -228,6 +236,7 @@ export function JobApplicationModal({ jobTitle, onClose }: { jobTitle: string; o
                 />
               </div>
 
+              <p className="text-xs text-gray-500">PDF, DOC or DOCX, up to 4MB each.</p>
               {fileError && <p className="text-xs text-primary_red">{fileError}</p>}
               {error && <p className="text-xs text-primary_red">{error}</p>}
 
