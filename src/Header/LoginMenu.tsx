@@ -2,7 +2,7 @@ import React from 'react'
 import Link from 'next/link'
 
 // Single Login button to the admin login page. After sign-in, the middleware
-// forwards employees to the /employee dashboard; admins and clients stay in /admin.
+// forwards employees to the /vendor-finder dashboard; admins and clients stay in /admin.
 export const LoginMenu: React.FC = () => (
   <Link
     href="/admin"

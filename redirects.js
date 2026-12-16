@@ -280,12 +280,15 @@ const redirects = async () => {
     permanent,
   }))
 
-  // Short, easy-to-remember link to the internal vendor finder (/employee).
-  const vendorFinderRedirects = ['/vendors', '/vendor-finder'].map((source) => ({
-    source,
-    destination: '/employee',
-    permanent: false,
-  }))
+  // The internal vendor finder lives at /vendor-finder. /vendors is a short
+  // alias, and the old /employee URLs (bookmarks) forward to the new address.
+  const vendorFinderRedirects = [
+    { source: '/vendors', destination: '/vendor-finder', permanent: false },
+    { source: '/employee', destination: '/vendor-finder', permanent: false },
+    { source: '/employee/:path*', destination: '/vendor-finder/:path*', permanent: false },
+    { source: '/ar/employee', destination: '/ar/vendor-finder', permanent: false },
+    { source: '/ar/employee/:path*', destination: '/ar/vendor-finder/:path*', permanent: false },
+  ]
 
   const redirects = [
     internetExplorerRedirect,

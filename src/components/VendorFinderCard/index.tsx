@@ -2,7 +2,7 @@
 import React from 'react'
 import { useAuth } from '@payloadcms/ui'
 
-// Big shortcut at the top of the admin dashboard to the vendor finder (/employee).
+// Big shortcut at the top of the admin dashboard to the vendor finder (/vendor-finder).
 export const VendorFinderCard: React.FC = () => {
   const { user } = useAuth<{ role?: string }>()
   if (user?.role !== 'admin') return null
@@ -25,11 +25,11 @@ export const VendorFinderCard: React.FC = () => {
       <div>
         <h3 style={{ margin: '0 0 4px' }}>Vendor Finder</h3>
         <p style={{ margin: 0, opacity: 0.75 }}>
-          Search vendors and products. Quick link: code3.ae/vendors
+          Search vendors and products. Quick link: code3.ae/vendor-finder
         </p>
       </div>
       <a
-        href="/employee"
+        href="/vendor-finder"
         target="_blank"
         rel="noopener noreferrer"
         className="btn btn--style-primary btn--size-medium"

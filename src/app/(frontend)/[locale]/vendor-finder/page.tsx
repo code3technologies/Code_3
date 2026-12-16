@@ -199,7 +199,7 @@ export default async function EmployeeDashboard({ searchParams }: Args) {
                 ? `No matches for “${query}”`
                 : `${results.totalDocs} result${results.totalDocs === 1 ? '' : 's'} for “${query}”`}
             </h2>
-            <Link href="/employee" className="text-sm font-medium text-primary_red hover:underline">
+            <Link href="/vendor-finder" className="text-sm font-medium text-primary_red hover:underline">
               Clear search · Browse all vendors
             </Link>
           </div>
@@ -298,7 +298,7 @@ export default async function EmployeeDashboard({ searchParams }: Args) {
           </div>
           <nav aria-label="Browse vendors by letter" className="mb-6 flex flex-wrap gap-1.5">
             <Link
-              href="/employee"
+              href="/vendor-finder"
               className={`rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors ${!letter ? 'bg-gray-900 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
             >
               All
@@ -307,7 +307,7 @@ export default async function EmployeeDashboard({ searchParams }: Args) {
               activeLetters.has(L) ? (
                 <Link
                   key={L}
-                  href={`/employee?letter=${encodeURIComponent(L)}`}
+                  href={`/vendor-finder?letter=${encodeURIComponent(L)}`}
                   className={`w-9 rounded-lg py-1.5 text-center text-sm font-semibold transition-colors ${letter === L ? 'bg-primary_red text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
                 >
                   {L}
@@ -332,7 +332,7 @@ export default async function EmployeeDashboard({ searchParams }: Args) {
                 return (
                   <Link
                     key={v.id}
-                    href={`/employee?q=${encodeURIComponent(v.name)}`}
+                    href={`/vendor-finder?q=${encodeURIComponent(v.name)}`}
                     className="group flex items-start gap-3 rounded-xl border border-gray-200 bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-primary_red/40 hover:shadow-md"
                   >
                     <span

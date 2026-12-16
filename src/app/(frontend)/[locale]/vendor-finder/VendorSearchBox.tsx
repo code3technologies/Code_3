@@ -96,7 +96,7 @@ export const VendorSearchBox: React.FC<{ defaultValue: string; suggestions: Sugg
     <form
       ref={formRef}
       method="GET"
-      action="/employee"
+      action="/vendor-finder"
       role="search"
       className="relative mt-8 flex max-w-3xl gap-2 rounded-full bg-white p-1.5 shadow-lg"
     >
