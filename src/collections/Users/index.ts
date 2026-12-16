@@ -15,7 +15,7 @@ interface ForgotPasswordArgs {
 export const Users: CollectionConfig = {
   slug: 'users',
   access: {
-    // Employees sign in only for the /employee vendor dashboard - no admin panel.
+    // Employees sign in only for the /vendor-finder vendor dashboard - no admin panel.
     admin: ({ req: { user } }) => Boolean(user) && user?.role !== 'employee',
     create: authenticated,
     delete: authenticated,
@@ -104,7 +104,7 @@ export const Users: CollectionConfig = {
     {
       name: 'role',
       type: 'select',
-      // In the login token so the middleware can route employees to /employee
+      // In the login token so the middleware can route employees to /vendor-finder
       // without a database call. Routing only: access is still enforced server-side.
       saveToJWT: true,
       required: true,

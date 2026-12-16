@@ -69,7 +69,7 @@ export function middleware(request: NextRequest) {
   if (pathname === '/admin' || pathname.startsWith('/admin/')) {
     const role = roleFromToken(request.cookies.get('payload-token')?.value)
     if (role === 'employee' && !ADMIN_AUTH_PAGES.test(pathname)) {
-      return NextResponse.redirect(new URL('/employee', request.url))
+      return NextResponse.redirect(new URL('/vendor-finder', request.url))
     }
     return NextResponse.next()
   }
@@ -87,7 +87,7 @@ export function middleware(request: NextRequest) {
   if (GONE_PATHS.has(rest.replace(/\/$/, ''))) return goneResponse(isArabic)
 
   const hasBypassCookie = request.cookies.has('__prerender_bypass')
-  const isPortal = rest === '/employee' || rest.startsWith('/employee/')
+  const isPortal = rest === '/vendor-finder' || rest.startsWith('/vendor-finder/')
   const base = hasBypassCookie && !isPortal ? `/${PREVIEW_SEGMENT}` : ''
 
   const url = request.nextUrl.clone()

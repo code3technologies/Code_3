@@ -2,7 +2,7 @@ import type { CollectionConfig } from 'payload'
 import { isAdmin } from '@/access/isAdmin'
 import { canSearchVendors } from '@/access/canSearchVendors'
 
-// Vendor/product directory searched by employees at /employee. Rows are
+// Vendor/product directory searched by employees at /vendor-finder. Rows are
 // replaced wholesale by uploading the vendor Excel sheet from the Vendors
 // list screen in the admin panel (see VendorImport + /api/vendors-import).
 export const Vendors: CollectionConfig = {

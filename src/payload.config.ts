@@ -40,6 +40,7 @@ export default buildConfig({
         Icon: 'src/components/Logo/Icon#Icon',
       },
       afterNavLinks: ['@/components/VendorSearchNavLink#VendorSearchNavLink'],
+      beforeDashboard: ['@/components/VendorFinderCard#VendorFinderCard'],
     },
     theme: 'light',
     importMap: {

@@ -49,18 +49,18 @@ export const VendorImport: React.FC = () => {
         >
           <h4 style={{ margin: 0 }}>Import vendor sheet</h4>
           <a
-            href="/employee"
+            href="/vendor-finder"
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn--style-secondary btn--size-small"
             style={{ margin: 0, textDecoration: 'none' }}
           >
-            Open vendor search ↗
+            Open Vendor Finder ↗
           </a>
         </div>
         <p style={{ margin: '0 0 12px', opacity: 0.75 }}>
           Upload an Excel (.xlsx) or .csv file. The first row must be the column headings. Uploading replaces
-          the whole vendor list, so always upload the complete sheet. Employees search it at /employee.
+          the whole vendor list, so always upload the complete sheet. Employees search it at /vendor-finder.
         </p>
         <input type="file" accept=".xlsx,.csv" onChange={(e) => setFile(e.target.files?.[0] || null)} />
         <button
