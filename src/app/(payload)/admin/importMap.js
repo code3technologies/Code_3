@@ -27,6 +27,7 @@ import { RowLabel as RowLabel_1f6ff6ff633e3695d348f4f3c58f1466 } from '@/Footer/
 import { default as default_959afa15a0e9602beaeb5750dfd72380 } from 'src/globals/RegisterComplaint/FormField'
 import { Icon as Icon_0f3ee72b55bb4f495cc3d945b6d29e88 } from 'src/components/Logo/Icon'
 import { Logo as Logo_5dd179e35d0a2a55fca30d32e992d5f7 } from 'src/components/Logo/Logo'
+import { VendorSearchNavLink as VendorSearchNavLink_559c1e39980b76d7d319a52ab96a48ed } from '@/components/VendorSearchNavLink'
 import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e } from '@payloadcms/storage-vercel-blob/client'
 
 export const importMap = {
@@ -59,5 +60,6 @@ export const importMap = {
   "src/globals/RegisterComplaint/FormField#default": default_959afa15a0e9602beaeb5750dfd72380,
   "src/components/Logo/Icon#Icon": Icon_0f3ee72b55bb4f495cc3d945b6d29e88,
   "src/components/Logo/Logo#Logo": Logo_5dd179e35d0a2a55fca30d32e992d5f7,
+  "@/components/VendorSearchNavLink#VendorSearchNavLink": VendorSearchNavLink_559c1e39980b76d7d319a52ab96a48ed,
   "@payloadcms/storage-vercel-blob/client#VercelBlobClientUploadHandler": VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e
 }

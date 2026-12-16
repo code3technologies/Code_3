@@ -39,6 +39,7 @@ export default buildConfig({
         Logo: 'src/components/Logo/Logo#Logo',
         Icon: 'src/components/Logo/Icon#Icon',
       },
+      afterNavLinks: ['@/components/VendorSearchNavLink#VendorSearchNavLink'],
     },
     theme: 'light',
     importMap: {
