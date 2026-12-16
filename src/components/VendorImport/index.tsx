@@ -55,7 +55,7 @@ export const VendorImport: React.FC = () => {
             className="btn btn--style-secondary btn--size-small"
             style={{ margin: 0, textDecoration: 'none' }}
           >
-            Open vendor search ↗
+            Open Vendor Finder ↗
           </a>
         </div>
         <p style={{ margin: '0 0 12px', opacity: 0.75 }}>

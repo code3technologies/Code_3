@@ -280,8 +280,16 @@ const redirects = async () => {
     permanent,
   }))
 
+  // Short, easy-to-remember link to the internal vendor finder (/employee).
+  const vendorFinderRedirects = ['/vendors', '/vendor-finder'].map((source) => ({
+    source,
+    destination: '/employee',
+    permanent: false,
+  }))
+
   const redirects = [
     internetExplorerRedirect,
+    ...vendorFinderRedirects,
     ...serviceSlugRedirects,
     ...legacyPageRedirects,
     ...arabicLegacyPageRedirects,

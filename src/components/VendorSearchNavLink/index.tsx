@@ -2,7 +2,7 @@
 import React from 'react'
 import { useAuth } from '@payloadcms/ui'
 
-// Admin sidebar shortcut to the employee vendor search page (/employee).
+// Admin sidebar shortcut to the vendor finder (/employee).
 export const VendorSearchNavLink: React.FC = () => {
   const { user } = useAuth<{ role?: string }>()
   if (user?.role !== 'admin') return null
@@ -15,7 +15,7 @@ export const VendorSearchNavLink: React.FC = () => {
       className="nav__link"
       style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 16, fontWeight: 600 }}
     >
-      <span className="nav__link-label">Vendor Search ↗</span>
+      <span className="nav__link-label">Vendor Finder ↗</span>
     </a>
   )
 }
