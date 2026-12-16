@@ -31,22 +31,13 @@ export const PsCalculator: GlobalConfig = {
     {
       type: 'row',
       fields: [
-        { name: 'currency', type: 'text', defaultValue: 'AED', required: true, admin: { width: '33%' } },
-        {
-          name: 'vatPercent',
-          label: 'VAT %',
-          type: 'number',
-          defaultValue: 5,
-          min: 0,
-          max: 100,
-          admin: { width: '33%' },
-        },
+        { name: 'currency', type: 'text', defaultValue: 'AED', required: true, admin: { width: '50%' } },
         {
           name: 'showBreakdown',
           label: 'Show cost breakdown to visitors',
           type: 'checkbox',
           defaultValue: true,
-          admin: { width: '33%', style: { alignSelf: 'center' } },
+          admin: { width: '50%', style: { alignSelf: 'center' } },
         },
       ],
     },
@@ -108,7 +99,10 @@ export const PsCalculator: GlobalConfig = {
       label: 'Locations',
       type: 'array',
       minRows: 1,
-      admin: { description: 'Surcharge % is added on top of labour and cabling (0 for none).' },      defaultValue: [
+      admin: {
+        description: 'Location charge is a fixed amount added once to the estimate (0 for none).',
+      },
+      defaultValue: [
         'Dubai',
         'Abu Dhabi',
         'Sharjah',
@@ -116,15 +110,15 @@ export const PsCalculator: GlobalConfig = {
         'Umm Al Quwain',
         'Ras Al Khaimah',
         'Fujairah',
-      ].map((name) => ({ name, surchargePercent: 0 })),
+      ].map((name) => ({ name, charge: 0 })),
       fields: [
         {
           type: 'row',
           fields: [
             { name: 'name', type: 'text', required: true, admin: { width: '50%' } },
             {
-              name: 'surchargePercent',
-              label: 'Surcharge %',
+              name: 'charge',
+              label: 'Location charge',
               type: 'number',
               defaultValue: 0,
               min: 0,

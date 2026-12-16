@@ -25,11 +25,10 @@ export const MAX_POINTS = 10000
 
 type Settings = {
   currency?: string | null
-  vatPercent?: number | null
   showBreakdown?: boolean | null
   categories?: Category[] | null
   cablingTypes?: { name: string; ratePerPoint?: number | null }[] | null
-  locations?: { name: string; surchargePercent?: number | null }[] | null
+  locations?: { name: string; charge?: number | null }[] | null
   note?: string | null
 }
 
@@ -67,9 +66,6 @@ export type PsResult =
       currency: string
       showBreakdown: boolean
       lines: { label: string; detail: string; amount: number }[]
-      subtotal: number
-      vatPercent: number
-      vat: number
       total: number
       note: string
     }
@@ -148,26 +144,18 @@ export async function calculatePs(input: PsInput): Promise<PsResult> {
     lines.push({ label: cable.name, detail: `${points} point${points === 1 ? '' : 's'}`, amount })
   }
 
-  const surchargePct = Number(location.surchargePercent) || 0
-  if (surchargePct > 0) {
-    const amount = round2((subtotal * surchargePct) / 100)
-    subtotal += amount
-    lines.push({ label: `Location (${location.name})`, detail: `+${surchargePct}%`, amount })
+  const locationCharge = round2(Number(location.charge) || 0)
+  if (locationCharge > 0) {
+    subtotal += locationCharge
+    lines.push({ label: `Location (${location.name})`, detail: 'Location charge', amount: locationCharge })
   }
-
-  subtotal = round2(subtotal)
-  const vatPercent = Number(s.vatPercent ?? 5) || 0
-  const vat = round2((subtotal * vatPercent) / 100)
 
   return {
     ok: true,
     currency: s.currency || 'AED',
     showBreakdown: s.showBreakdown !== false,
     lines,
-    subtotal,
-    vatPercent,
-    vat,
-    total: round2(subtotal + vat),
+    total: round2(subtotal),
     note: s.note || '',
   }
 }
