@@ -10,9 +10,6 @@ type Result = {
   currency: string
   showBreakdown: boolean
   lines: { label: string; detail: string; amount: number }[]
-  subtotal: number
-  vatPercent: number
-  vat: number
   total: number
   note: string
 }
@@ -314,17 +311,7 @@ export function PsCalculatorForm({
                 ))}
               </ul>
             )}
-            <div className="space-y-2 py-4">
-              <div className="flex justify-between">
-                <span>Subtotal</span>
-                <span>{fmt(result.subtotal, result.currency)}</span>
-              </div>
-              <div className="flex justify-between text-slate-600">
-                <span>VAT ({result.vatPercent}%)</span>
-                <span>{fmt(result.vat, result.currency)}</span>
-              </div>
-            </div>
-            <div className="flex items-baseline justify-between rounded-xl bg-primary_red/5 px-4 py-3">
+            <div className="mt-4 flex items-baseline justify-between rounded-xl bg-primary_red/5 px-4 py-3">
               <span className="font-semibold">Total</span>
               <span className="text-xl font-bold text-primary_red">{fmt(result.total, result.currency)}</span>
             </div>

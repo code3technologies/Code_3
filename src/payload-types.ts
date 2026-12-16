@@ -9814,7 +9814,6 @@ export interface RegisterComplaint {
 export interface PsCalculator {
   id: string;
   currency: string;
-  vatPercent?: number | null;
   showBreakdown?: boolean | null;
   /**
    * Each category appears in the dropdown. Day rates are per person, per day.
@@ -9840,12 +9839,12 @@ export interface PsCalculator {
       }[]
     | null;
   /**
-   * Surcharge % is added on top of labour and cabling (0 for none).
+   * Location charge is a fixed amount added once to the estimate (0 for none).
    */
   locations?:
     | {
         name: string;
-        surchargePercent?: number | null;
+        charge?: number | null;
         id?: string | null;
       }[]
     | null;
@@ -9974,7 +9973,6 @@ export interface RegisterComplaintSelect<T extends boolean = true> {
  */
 export interface PsCalculatorSelect<T extends boolean = true> {
   currency?: T;
-  vatPercent?: T;
   showBreakdown?: T;
   categories?:
     | T
@@ -9997,7 +9995,7 @@ export interface PsCalculatorSelect<T extends boolean = true> {
     | T
     | {
         name?: T;
-        surchargePercent?: T;
+        charge?: T;
         id?: T;
       };
   note?: T;
