@@ -37,7 +37,27 @@ export const VendorImport: React.FC = () => {
   return (
     <div className="gutter--left gutter--right" style={{ marginBottom: 24 }}>
       <div style={{ border: '1px solid var(--theme-elevation-150)', borderRadius: 6, padding: 16 }}>
-        <h4 style={{ margin: '0 0 6px' }}>Import vendor sheet</h4>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 12,
+            flexWrap: 'wrap',
+            margin: '0 0 6px',
+          }}
+        >
+          <h4 style={{ margin: 0 }}>Import vendor sheet</h4>
+          <a
+            href="/employee"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn--style-secondary btn--size-small"
+            style={{ margin: 0, textDecoration: 'none' }}
+          >
+            Open vendor search ↗
+          </a>
+        </div>
         <p style={{ margin: '0 0 12px', opacity: 0.75 }}>
           Upload an Excel (.xlsx) or .csv file. The first row must be the column headings. Uploading replaces
           the whole vendor list, so always upload the complete sheet. Employees search it at /employee.
