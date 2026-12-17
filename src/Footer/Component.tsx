@@ -246,7 +246,7 @@ export async function Footer({ locale }: { locale: Locale }) {
               <div className="font-semibold">Call Us</div>
               <a
                 href={`tel:${contactInfo?.phone?.replace(/\s/g, '')}`}
-                className="text-white/90 hover:text-white transition-colors whitespace-nowrap"
+                className="inline-block py-2 text-white/90 hover:text-white transition-colors whitespace-nowrap lg:py-0"
               >
                 {contactInfo?.phone}
               </a>
@@ -258,7 +258,7 @@ export async function Footer({ locale }: { locale: Locale }) {
               <div className="font-semibold">Mail Us</div>
               <ContactEmailLink
                 email={contactInfo?.email || ''}
-                className="text-white/90 hover:text-white transition-colors"
+                className="inline-block py-2 text-white/90 hover:text-white transition-colors lg:py-0"
               />
             </div>
           </div>
@@ -323,18 +323,18 @@ export async function Footer({ locale }: { locale: Locale }) {
               <h3 className="inline-block text-xs font-semibold text-white uppercase tracking-wide mb-6 pb-2 border-b border-white/30">
                 Quick Links
               </h3>
-              <nav className="grid grid-cols-2 gap-x-6 gap-y-3">
+              <nav className="grid grid-cols-2 gap-x-6 gap-y-1 lg:gap-y-3">
                 {navItems.map(({ link }, i) => (
                   <CMSLink
                     key={i}
-                    className="text-white/90 hover:text-white hover:underline transition-colors text-sm"
+                    className="inline-block py-2 text-white/90 hover:text-white hover:underline transition-colors text-sm lg:py-0"
                     {...link}
                   />
                 ))}
                 {showCaseStudies && (
                   <Link
                     href="/case-studies"
-                    className="text-white/90 hover:text-white hover:underline transition-colors text-sm"
+                    className="inline-block py-2 text-white/90 hover:text-white hover:underline transition-colors text-sm lg:py-0"
                   >
                     Case Studies
                   </Link>
@@ -408,16 +408,16 @@ export async function Footer({ locale }: { locale: Locale }) {
             {/* The year typed in the CMS goes stale every January; always show the current one. */}
             {bottomBar?.copyrightText?.replace(/©\s*\d{4}/, `© ${new Date().getFullYear()}`)}
             {' | '}
-            <Link href="/privacy-policy" className="hover:text-white hover:underline">
+            <Link href="/privacy-policy" className="inline-block py-2 hover:text-white hover:underline">
               Privacy Policy
             </Link>
           </div>
 
           <div className="flex items-center gap-5">
-            <Link href="/about-us" className="hover:text-white hover:underline">
+            <Link href="/about-us" className="inline-block py-2 hover:text-white hover:underline">
               About Us
             </Link>
-            <Link href="/contact" className="hover:text-white hover:underline">
+            <Link href="/contact" className="inline-block py-2 hover:text-white hover:underline">
               Contact Us
             </Link>
             <ScrollToTopButton

@@ -6,6 +6,7 @@ import { cn } from '@/utilities/ui'
 import { Reveal } from '@/components/site/Reveal'
 import { ServiceIcon } from '@/components/site/icons'
 import { CtaButton } from '@/components/site/CtaButton'
+import { useIsArabic } from '@/utilities/useIsArabic'
 
 export interface ServiceItemData {
   icon: string
@@ -43,6 +44,7 @@ export const ServiceCatalogClient: React.FC<ServiceCatalogClientProps> = ({
   const active = safeCategories[activeIndex]
   const items = active?.items || []
   const itemsRef = useRef<HTMLDivElement>(null)
+  const isAr = useIsArabic()
 
   return (
     <section className={cn('bg-white py-8 md:py-10', className)}>
@@ -80,14 +82,14 @@ export const ServiceCatalogClient: React.FC<ServiceCatalogClientProps> = ({
         {active?.label && (
           <div className="mb-10 flex flex-col items-center justify-between gap-4 rounded-2xl border border-primary_red/20 bg-primary_red/5 px-6 py-5 sm:flex-row">
             <p className="text-sm font-medium text-foreground sm:text-base">
-              Here&rsquo;s everything included in {active.label}
+              {isAr ? `كل ما تشمله خدمات ${active.label}` : <>Here&rsquo;s everything included in {active.label}</>}
             </p>
             <button
               type="button"
               onClick={() => itemsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
               className="group inline-flex flex-none items-center gap-2.5 rounded-full bg-primary_red px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-primary_red/20 transition-all duration-300 hover:scale-[1.03] hover:bg-secondary_red hover:shadow-lg hover:shadow-primary_red/30 active:scale-[0.98]"
             >
-              View All Services
+              {isAr ? 'عرض جميع الخدمات' : 'View All Services'}
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -107,18 +109,20 @@ export const ServiceCatalogClient: React.FC<ServiceCatalogClientProps> = ({
               No published sub-service pages found under &ldquo;{active?.label}&rdquo; yet.
             </p>
           ) : (
-            <Reveal delayMs={140} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <Reveal delayMs={140} className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
               {items.map((item, i) => {
                 const cardInner = (
                   <>
-                    <div className="flex items-center gap-3 mb-3">
+                    <div className="flex items-center gap-3 sm:mb-3">
                       <span className="h-11 w-11 flex-none rounded-full border-2 border-primary_red/40 bg-white flex items-center justify-center">
                         <ServiceIcon preset={item.icon} className="h-5 w-5 text-primary_red" />
                       </span>
                       <h3 className="text-base font-semibold text-foreground">{item.title}</h3>
                     </div>
                     {item.description && (
-                      <p className="text-sm text-gray-600 leading-relaxed">{item.description}</p>
+                      // Hidden on phones: with descriptions this list was ~5,800px
+                      // tall at 360px wide; titles alone keep it scannable.
+                      <p className="hidden text-sm text-gray-600 leading-relaxed sm:block">{item.description}</p>
                     )}
                   </>
                 )
@@ -127,12 +131,12 @@ export const ServiceCatalogClient: React.FC<ServiceCatalogClientProps> = ({
                   <Link
                     key={`${item.title}-${i}`}
                     href={item.href}
-                    className="rounded-xl border border-border p-6 transition-colors duration-300 hover:border-primary_red hover:bg-gray-50"
+                    className="rounded-xl border border-border p-4 sm:p-6 transition-colors duration-300 hover:border-primary_red hover:bg-gray-50"
                   >
                     {cardInner}
                   </Link>
                 ) : (
-                  <div key={`${item.title}-${i}`} className="rounded-xl border border-border p-6">
+                  <div key={`${item.title}-${i}`} className="rounded-xl border border-border p-4 sm:p-6">
                     {cardInner}
                   </div>
                 )

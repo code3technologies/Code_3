@@ -8,6 +8,9 @@ import { Media } from '@/components/Media'
 import Link from 'next/link'
 import { CtaButton } from '@/components/site/CtaButton'
 import { ClearQuickEnquiry } from '@/components/site/ClearQuickEnquiry'
+import { useIsArabic } from '@/utilities/useIsArabic'
+
+const MOBILE_LIMIT = 8
 
 type Props = {
   className?: string
@@ -36,6 +39,8 @@ export const TrustedBrandsBlock: React.FC<Props> = ({
   // animation are added in the browser after hydration.
   const [looping, setLooping] = useState(false)
   useEffect(() => setLooping(true), [])
+  const [showAllBrands, setShowAllBrands] = useState(false)
+  const isAr = useIsArabic()
   const copies = isMarquee && looping ? 3 : 1
   const duplicatedBrands = Array.from({ length: copies }).flatMap(() => safeBrands)
   const safeAnimationSpeed = animationSpeed || 'normal'
@@ -171,6 +176,9 @@ export const TrustedBrandsBlock: React.FC<Props> = ({
         {isGrid ? (
           <>
             <ClearQuickEnquiry />
+            {/* Phones show the first MOBILE_LIMIT logos plus a "view all"
+                button (a 60-logo grid was ~3,700px of scrolling). The rest
+                stay in the HTML, just hidden below sm until expanded. */}
             <div className="flex flex-wrap justify-center gap-4">
               {safeBrands.map((brand, index) => (
                 <div
@@ -179,12 +187,31 @@ export const TrustedBrandsBlock: React.FC<Props> = ({
                     'group flex min-h-[5.5rem] items-center justify-center rounded-2xl border border-border/70 bg-gray-50/60 p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary_red/40 hover:bg-white hover:shadow-md md:min-h-[6.5rem]',
                     'w-[calc((100%-1rem)/2)]',
                     gridColumns === '5' ? 'sm:w-[calc((100%-4rem)/5)]' : 'sm:w-[calc((100%-3rem)/4)]',
+                    !showAllBrands && index >= MOBILE_LIMIT && 'max-sm:hidden',
                   )}
                 >
                   <BrandLogo brand={brand} index={index} wrap />
                 </div>
               ))}
             </div>
+            {safeBrands.length > MOBILE_LIMIT && (
+              <div className="mt-5 flex justify-center sm:hidden">
+                <button
+                  type="button"
+                  onClick={() => setShowAllBrands((v) => !v)}
+                  aria-expanded={showAllBrands}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-5 text-sm font-semibold text-foreground transition-colors hover:border-primary_red/40 hover:text-primary_red"
+                >
+                  {showAllBrands
+                    ? isAr
+                      ? 'عرض أقل'
+                      : 'Show fewer'
+                    : isAr
+                      ? `عرض الكل (${safeBrands.length})`
+                      : `View all ${safeBrands.length}`}
+                </button>
+              </div>
+            )}
           </>
         ) : isHorizontalScroll ? (
           <div className="flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory scrollbar-hide">
