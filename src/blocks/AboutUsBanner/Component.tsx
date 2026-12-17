@@ -14,7 +14,7 @@ export const AboutUsBannerBlock: React.FC<Props> = ({ className, title, subtitle
   return (
     <section className={cn('bg-white py-8 md:py-10', className)}>
       <div className="container mx-auto px-4 sm:px-6">
-        <Reveal className="max-w-2xl">
+        <Reveal immediate className="max-w-2xl">
           {title && <Eyebrow>{title}</Eyebrow>}
           <h1 className="text-2xl md:text-3xl lg:text-4xl font-semibold tracking-tight text-foreground">
             {subtitle}

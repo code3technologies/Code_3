@@ -138,18 +138,24 @@ export const SolutionRailBlock: React.FC<Props> = ({ className, badge, title, in
       </Reveal>
 
       {safeItems.length > 1 && (
-        <div className="mt-5 flex items-center justify-center gap-2">
+        <div className="mt-5 flex items-center justify-center">
+          {/* 24px tap area per dot (the visible dot stays small); the bare
+              8px dots were too small to hit on a phone. */}
           {safeItems.map((item, index) => (
             <button
               key={item.id || index}
               type="button"
               aria-label={`Go to ${item.title}`}
               onClick={() => goToCard(index)}
-              className={cn(
-                'h-2 rounded-full transition-all duration-300',
-                index === activeIndex ? 'w-6 bg-primary_red' : 'w-2 bg-gray-300 hover:bg-gray-400',
-              )}
-            />
+              className="group flex h-6 min-w-6 items-center justify-center px-1"
+            >
+              <span
+                className={cn(
+                  'h-2 rounded-full transition-all duration-300',
+                  index === activeIndex ? 'w-6 bg-primary_red' : 'w-2 bg-gray-300 group-hover:bg-gray-400',
+                )}
+              />
+            </button>
           ))}
         </div>
       )}

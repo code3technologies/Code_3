@@ -30,6 +30,9 @@ export const TestimonialTrack: React.FC<{ cards: TestimonialCardData[] }> = ({ c
             key={`${copy}-${t.name}-${i}`}
             className="w-[320px] sm:w-[380px] flex-none"
             aria-hidden={copy > 0 ? true : undefined}
+            // Loop copies are decorative: inert also keeps their See more
+            // buttons out of the tab order (aria-hidden alone doesn't).
+            inert={copy > 0 ? true : undefined}
           >
             <TestimonialCard t={t} />
           </div>

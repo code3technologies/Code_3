@@ -3,6 +3,7 @@
 import React, { useState } from 'react'
 import { Quote } from 'lucide-react'
 import { ScallopedAvatar } from '@/components/site/ScallopedAvatar'
+import { useIsArabic } from '@/utilities/useIsArabic'
 
 export type TestimonialCardData = {
   quote: string
@@ -61,6 +62,7 @@ function GoogleIcon() {
 
 export function TestimonialCard({ t }: { t: TestimonialCardData }) {
   const [expanded, setExpanded] = useState(false)
+  const isAr = useIsArabic()
   const isLong = t.quote.length > 160
 
   return (
@@ -86,9 +88,9 @@ export function TestimonialCard({ t }: { t: TestimonialCardData }) {
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className="relative mb-6 self-start text-xs font-semibold text-primary_red hover:text-primary_red/80 transition-colors"
+          className="relative -my-2 mb-4 self-start py-2 text-xs font-semibold text-primary_red hover:text-primary_red/80 transition-colors"
         >
-          {expanded ? 'See less' : 'See more'}
+          {expanded ? (isAr ? 'عرض أقل' : 'See less') : isAr ? 'عرض المزيد' : 'See more'}
         </button>
       )}
       {!isLong && <div className="mb-6" />}
@@ -100,7 +102,7 @@ export function TestimonialCard({ t }: { t: TestimonialCardData }) {
           {t.isGoogle ? (
             <div className="flex items-center gap-1 text-xs text-gray-500">
               <GoogleIcon />
-              <span>Google Review</span>
+              <span>{isAr ? 'مراجعة Google' : 'Google Review'}</span>
             </div>
           ) : (
             <div className="text-xs text-gray-500">{t.role}</div>

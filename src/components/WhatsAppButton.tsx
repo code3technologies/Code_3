@@ -28,7 +28,7 @@ export function WhatsAppButton() {
 
   return (
     <a
-      data-floating-cta
+      data-floating-cta="whatsapp"
       href={href}
       target="_blank"
       rel="noopener noreferrer"

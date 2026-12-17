@@ -8,6 +8,7 @@ import { CMSLink } from '@/components/Link'
 import { Logo } from '@/components/Logo/Logo'
 import { Media } from '@/components/Media'
 import { ScrollToTopButton } from './ScrollToTopButton'
+import { FooterServiceColumn } from './ServiceColumn'
 import Link from 'next/link'
 import { unstable_cache } from 'next/cache'
 import type { Locale } from '@/utilities/getLocale'
@@ -362,30 +363,9 @@ export async function Footer({ locale }: { locale: Locale }) {
         </div>
 
         {/* All Services (fully expanded) */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-8 gap-y-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-6 lg:gap-y-10">
           {servicesColumns.map((column) => (
-            <div key={column.id}>
-              <Link
-                href={column.href}
-                className="block text-sm font-semibold text-white hover:underline mb-3"
-              >
-                {column.title}
-              </Link>
-              {column.items.length > 0 && (
-                <ul className="space-y-2">
-                  {column.items.map((item) => (
-                    <li key={item.id}>
-                      <Link
-                        href={item.href}
-                        className="text-xs text-white/90 hover:text-white hover:underline transition-colors"
-                      >
-                        {item.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
+            <FooterServiceColumn key={column.id} title={column.title} href={column.href} items={column.items} />
           ))}
         </div>
       </div>

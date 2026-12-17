@@ -53,18 +53,21 @@ export const ServiceSolutionsBlock: React.FC<Props> = ({
           {description && <p className="mt-4 text-base leading-relaxed text-gray-600">{description}</p>}
         </Reveal>
 
-        <Reveal delayMs={140} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <Reveal delayMs={140} className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
           {services.map((service, i) => {
             const cardInner = (
               <>
-                <div className="mb-3 flex items-center gap-3">
+                <div className="flex items-center gap-3 sm:mb-3">
                   <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full border-2 border-primary_red/40 bg-white">
                     <ServiceIcon preset={service.icon} className="h-5 w-5 text-primary_red" />
                   </span>
                   <h3 className="text-base font-semibold text-foreground">{service.title}</h3>
                 </div>
                 {service.description && (
-                  <p className="text-sm leading-relaxed text-gray-600">{service.description}</p>
+                  // Descriptions hidden on phones: this sitewide "explore our services"
+                  // grid was ~3,000px tall at 360px wide with them; titles alone
+                  // keep it a compact link list.
+                  <p className="hidden text-sm leading-relaxed text-gray-600 sm:block">{service.description}</p>
                 )}
               </>
             )
@@ -73,12 +76,12 @@ export const ServiceSolutionsBlock: React.FC<Props> = ({
               <Link
                 key={`${service.title}-${i}`}
                 href={service.buttonLink}
-                className="rounded-xl border border-border p-6 transition-colors duration-300 hover:border-primary_red hover:bg-gray-50"
+                className="rounded-xl border border-border p-4 sm:p-6 transition-colors duration-300 hover:border-primary_red hover:bg-gray-50"
               >
                 {cardInner}
               </Link>
             ) : (
-              <div key={`${service.title}-${i}`} className="rounded-xl border border-border p-6">
+              <div key={`${service.title}-${i}`} className="rounded-xl border border-border p-4 sm:p-6">
                 {cardInner}
               </div>
             )

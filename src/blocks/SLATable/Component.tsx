@@ -138,7 +138,7 @@ export const SLATableBlock: React.FC<Props> = ({
 
                     <div className="mt-4 grid grid-cols-1 gap-x-4 gap-y-5 border-t border-black/5 pt-4 sm:grid-cols-3">
                       <div className="flex flex-col">
-                        <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-gray-400">
+                        <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-gray-500">
                           <Headset className="h-3 w-3" /> {t.remote}
                         </div>
                         <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -146,13 +146,13 @@ export const SLATableBlock: React.FC<Props> = ({
                             {row.remoteSupportTime}
                           </span>
                           {row.helpdeskAvailability && (
-                            <span className="text-[10px] font-semibold text-gray-400">{row.helpdeskAvailability}</span>
+                            <span className="text-xs font-semibold text-gray-500">{row.helpdeskAvailability}</span>
                           )}
                         </div>
                         {row.remoteSupportNote && <p className="mt-1.5 text-xs leading-snug text-gray-500">{row.remoteSupportNote}</p>}
                       </div>
                       <div className="flex flex-col">
-                        <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-gray-400">
+                        <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-gray-500">
                           <MapPinned className="h-3 w-3" /> {t.onsite}
                         </div>
                         <span
@@ -166,7 +166,7 @@ export const SLATableBlock: React.FC<Props> = ({
                         {row.onsiteSupportNote && <p className="mt-1.5 text-xs leading-snug text-gray-500">{row.onsiteSupportNote}</p>}
                       </div>
                       <div className="flex flex-col">
-                        <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-gray-400">
+                        <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-gray-500">
                           <TimerReset className="h-3 w-3" /> {t.resolution}
                         </div>
                         <span

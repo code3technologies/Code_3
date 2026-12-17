@@ -18,6 +18,7 @@ import type { Page } from '@/payload-types'
 import { CMSLink } from '@/components/Link'
 import { Reveal } from '@/components/site/Reveal'
 import { cn } from '@/utilities/ui'
+import { useIsArabic } from '@/utilities/useIsArabic'
 
 // Subtle mouse-parallax for the ambient background blobs (desktop only - a
 // touch device never fires mousemove, so this is inert there, not just
@@ -101,10 +102,10 @@ function useMagneticTilt(maxTilt = 8) {
 
 // Minimal, low-effort fill for the empty strip at the bottom of the hero -
 // just hints there's more below without adding real content/clutter.
-function ScrollCue() {
+function ScrollCue({ isAr }: { isAr: boolean }) {
   return (
     <div className="relative z-10 flex flex-none flex-col items-center gap-1.5 py-5 text-white/50">
-      <span className="text-[11px] font-semibold uppercase tracking-[0.15em]">Scroll to explore</span>
+      <span className="text-xs font-semibold uppercase tracking-[0.15em]">{isAr ? 'مرّر للاستكشاف' : 'Scroll to explore'}</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4 animate-bounce">
         <path d="M6 9l6 6 6-6" />
       </svg>
@@ -198,9 +199,14 @@ function splitHeadline(text: string, accentWordCount = 1) {
 // words are hardcoded here rather than pulled from the CMS; swap the array
 // if the wording should say something different.
 const ACCENT_ALTERNATES = ['Secure', 'Efficient', 'Reliable']
+// Arabic headline ends "...في حركة مستمرة" ("in continuous motion"), so the
+// rotating word is a feminine adjective agreeing with حركة: secure,
+// efficient, reliable (mirrors the English set). The English words used to
+// rotate in here too, mid-Arabic.
+const ACCENT_ALTERNATES_AR = ['آمنة', 'فعّالة', 'موثوقة']
 
-function RotatingAccent({ base }: { base: string }) {
-  const words = React.useMemo(() => [base, ...ACCENT_ALTERNATES.filter((w) => w !== base)], [base])
+function RotatingAccent({ base, alternates }: { base: string; alternates: string[] }) {
+  const words = React.useMemo(() => [base, ...alternates.filter((w) => w !== base)], [base, alternates])
   const [index, setIndex] = useState(0)
   const [reduceMotion, setReduceMotion] = useState(false)
 
@@ -263,18 +269,25 @@ function RotatingAccent({ base }: { base: string }) {
   )
 }
 
-const HERO_STATS: Array<{ value: string; label: string; icon: LucideIcon }> = [
+const HERO_STATS_EN: Array<{ value: string; label: string; icon: LucideIcon }> = [
   { value: '30+', label: 'Experienced Professionals', icon: Users },
   { value: '50+', label: 'Technology Partners', icon: Handshake },
   { value: '1500+', label: 'Projects Delivered', icon: CheckCircle2 },
   { value: '400+', label: 'Satisfied Customers', icon: Smile },
+]
+const HERO_STATS_AR: typeof HERO_STATS_EN = [
+  { value: '30+', label: 'محترفون ذوو خبرة', icon: Users },
+  { value: '50+', label: 'شريك تقني', icon: Handshake },
+  { value: '1500+', label: 'مشروع منجز', icon: CheckCircle2 },
+  { value: '400+', label: 'عميل راضٍ', icon: Smile },
 ]
 
 // Same crossfade technique as RotatingAccent: an invisible copy of the
 // longest label reserves the row's width so the icon/value/label don't
 // jump around as they cycle, while the real, currently-visible stat is
 // absolutely positioned and remounted (via `key`) to replay the fade.
-function RotatingStat() {
+function RotatingStat({ isAr }: { isAr: boolean }) {
+  const HERO_STATS = isAr ? HERO_STATS_AR : HERO_STATS_EN
   const [index, setIndex] = useState(0)
   const [reduceMotion, setReduceMotion] = useState(false)
 
@@ -284,7 +297,7 @@ function RotatingStat() {
     if (mql.matches) return
     const id = setInterval(() => setIndex((i) => (i + 1) % HERO_STATS.length), 2600)
     return () => clearInterval(id)
-  }, [])
+  }, [HERO_STATS.length])
 
   const longest = HERO_STATS.reduce((a, b) => (b.label.length > a.label.length ? b : a))
   const stat = HERO_STATS[reduceMotion ? 0 : index]
@@ -316,6 +329,7 @@ export const HighImpactHero: React.FC<Page['hero']> = ({ links, HeroText, subTex
   const parallaxFar = useParallax(10)
   const spotlight = useSpotlight()
   const tilt = useMagneticTilt(8)
+  const isAr = useIsArabic()
 
   return (
     <section
@@ -432,7 +446,7 @@ export const HighImpactHero: React.FC<Page['hero']> = ({ links, HeroText, subTex
             the centered content even on very short viewports. */}
         <div className="container relative z-10 mx-auto flex flex-1 items-center justify-center px-4 py-6 text-center sm:px-6 sm:py-8">
           <div className="mx-auto flex max-w-4xl flex-col items-center">
-            <Reveal durationMs={450}>
+            <Reveal immediate durationMs={450}>
               {/* Rotating conic-gradient ring standing in for the badge's
                   border: an oversized gradient square, centered and spinning
                   inside an overflow-hidden pill, clipped down to a 1px ring
@@ -453,7 +467,7 @@ export const HighImpactHero: React.FC<Page['hero']> = ({ links, HeroText, subTex
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-secondary_red opacity-75" />
                     <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-secondary_red" />
                   </span>
-                  IT Solutions & Technology Services
+                  {isAr ? 'حلول وخدمات تقنية المعلومات' : 'IT Solutions & Technology Services'}
                 </span>
               </span>
             </Reveal>
@@ -465,7 +479,7 @@ export const HighImpactHero: React.FC<Page['hero']> = ({ links, HeroText, subTex
                 doesn't affect when the text itself is considered painted. */}
             <h1 className="mt-5 text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-[4.25rem]">
               {lead && <>{lead}{' '}</>}
-              <RotatingAccent base={accent} />
+              <RotatingAccent base={accent} alternates={isAr ? ACCENT_ALTERNATES_AR : ACCENT_ALTERNATES} />
             </h1>
             <style>{`
               .hero-placeholder-word::before { content: var(--hero-placeholder-word, ''); }
@@ -515,7 +529,7 @@ export const HighImpactHero: React.FC<Page['hero']> = ({ links, HeroText, subTex
             )}
 
             {Array.isArray(links) && links.length > 0 && (
-              <Reveal durationMs={450} delayMs={180}>
+              <Reveal immediate durationMs={450} delayMs={180}>
                 <ul className="mt-6 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row sm:justify-center">
                   {links.map(({ link }, i) => {
                     const isPrimary = link.appearance !== 'outline'
@@ -555,15 +569,15 @@ export const HighImpactHero: React.FC<Page['hero']> = ({ links, HeroText, subTex
               </Reveal>
             )}
 
-            <Reveal durationMs={450} delayMs={260}>
+            <Reveal immediate durationMs={450} delayMs={260}>
               <div className="mt-6 flex items-center justify-center">
-                <RotatingStat />
+                <RotatingStat isAr={isAr} />
               </div>
             </Reveal>
           </div>
         </div>
 
-        <ScrollCue />
+        <ScrollCue isAr={isAr} />
       </div>
     </section>
   )
