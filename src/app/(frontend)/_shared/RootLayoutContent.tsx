@@ -22,6 +22,7 @@ import { caMechano, notoSansArabic, openSauceSans } from '@/fonts'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
 import { PhoneButton } from '@/components/PhoneButton'
 import { SocialRailButtons } from '@/components/SocialRailButtons'
+import { ZohoAutoOpenGuard } from '@/components/ZohoAutoOpenGuard'
 import { HideOnEmployeePortal } from '@/components/HideOnEmployeePortal'
 import { LocaleLinkGuard } from '@/components/LocaleLinkGuard'
 import { TrackedContactLinks } from '@/components/TrackedContactLinks'
@@ -94,6 +95,7 @@ export async function RootLayoutContent({
         <Providers>
           <LocaleLinkGuard />
           <TrackedContactLinks />
+          <ZohoAutoOpenGuard />
           {/* No server-side draftMode() check here on purpose - reading it would
               force every page under this layout to render dynamically, which is
               exactly what this route structure exists to avoid. AdminBar fetches

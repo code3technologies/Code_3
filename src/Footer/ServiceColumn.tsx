@@ -42,19 +42,26 @@ export function FooterServiceColumn({ title, href, items }: { title: string; hre
           if (!onLink && window.matchMedia('(min-width: 1024px)').matches) e.preventDefault()
         }}
         className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 lg:mb-3 lg:min-h-0 lg:cursor-default [&::-webkit-details-marker]:hidden">
-        <Link href={href} className="text-sm font-semibold text-white hover:underline">
+        {/* Link fills the row height on mobile (44px tap target); the
+            chevron's own 44px box is the toggle. */}
+        <Link
+          href={href}
+          className="flex min-h-11 flex-1 items-center text-sm font-semibold text-white hover:underline lg:min-h-0 lg:flex-none"
+        >
           {title}
         </Link>
-        <svg
-          aria-hidden
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          className="h-4 w-4 flex-none text-white/70 transition-transform group-open:rotate-180 lg:hidden"
-        >
-          <path d="M6 9l6 6 6-6" />
-        </svg>
+        <span className="-me-3 flex h-11 w-11 flex-none items-center justify-center lg:hidden">
+          <svg
+            aria-hidden
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            className="h-4 w-4 text-white/70 transition-transform group-open:rotate-180"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </span>
       </summary>
       <ul className="space-y-1 pb-3 lg:space-y-2 lg:pb-0">
         {items.map((item) => (
