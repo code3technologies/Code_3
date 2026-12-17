@@ -1985,6 +1985,10 @@ export interface ServiceCoverageBlock {
   areas?:
     | {
         name: string;
+        /**
+         * Path of a page for this area, e.g. /service/video-conferencing-solutions-abu-dhabi-uae. Leave empty for plain text.
+         */
+        link?: string | null;
         id?: string | null;
       }[]
     | null;
@@ -6746,6 +6750,7 @@ export interface ServiceCoverageBlockSelect<T extends boolean = true> {
     | T
     | {
         name?: T;
+        link?: T;
         id?: T;
       };
   note?: T;

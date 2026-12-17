@@ -34,7 +34,17 @@ export const ServiceCoverage: Block = {
       type: 'array',
       label: 'Covered Areas',
       minRows: 1,
-      fields: [{ name: 'name', type: 'text', required: true, localized: true }],
+      fields: [
+        { name: 'name', type: 'text', required: true, localized: true },
+        {
+          name: 'link',
+          type: 'text',
+          label: 'Link (optional)',
+          admin: {
+            description: 'Path of a page for this area, e.g. /service/video-conferencing-solutions-abu-dhabi-uae. Leave empty for plain text.',
+          },
+        },
+      ],
     },
     {
       name: 'note',
