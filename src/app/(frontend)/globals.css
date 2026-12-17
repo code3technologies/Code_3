@@ -408,16 +408,6 @@ body.mobile-menu-open [data-floating-cta] {
   }
 }
 
-/* Pause every animation inside a section that is scrolled out of view (see
-   PauseOffscreenAnimations.tsx). Idle main-thread time on a throttled phone
-   was ~60% from looping animations nobody could see. */
-[data-offscreen],
-[data-offscreen] *,
-[data-offscreen] *::before,
-[data-offscreen] *::after {
-  animation-play-state: paused !important;
-}
-
 /* Phones/tablets: drop the purely decorative background loops in the heroes
    (drifting colour blobs, swaying light streaks, the whole-layer "breathe"
    scale, sparkles). Each repaints large blurred layers every frame; on a
