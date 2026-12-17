@@ -2,6 +2,7 @@ import type { ServiceCoverageBlock as ServiceCoverageBlockProps } from 'src/payl
 
 import { cn } from '@/utilities/ui'
 import React from 'react'
+import Link from 'next/link'
 import { Eyebrow } from '@/components/site/Eyebrow'
 import { Reveal } from '@/components/site/Reveal'
 
@@ -31,17 +32,31 @@ export const ServiceCoverageBlock: React.FC<Props> = ({ badge, className, title,
         </Reveal>
 
         <Reveal delayMs={100} className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {areas.map((area, index) => (
-            <div
-              key={area.id || index}
-              className="flex items-center gap-2.5 rounded-xl border border-border bg-gray-50/60 px-4 py-3"
-            >
-              <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-[#FDEBEC] text-primary_red">
-                <PinIcon />
-              </span>
-              <span className="text-sm font-medium text-foreground">{area.name}</span>
-            </div>
-          ))}
+          {areas.map((area, index) => {
+            const inner = (
+              <>
+                <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-[#FDEBEC] text-primary_red">
+                  <PinIcon />
+                </span>
+                <span className="text-sm font-medium text-foreground">{area.name}</span>
+              </>
+            )
+            const cls = 'flex items-center gap-2.5 rounded-xl border border-border bg-gray-50/60 px-4 py-3'
+            return area.link ? (
+              <Link
+                key={area.id || index}
+                href={area.link}
+                prefetch={false}
+                className={cn(cls, 'transition-colors hover:border-primary_red/40 hover:bg-[#FDEBEC]/40')}
+              >
+                {inner}
+              </Link>
+            ) : (
+              <div key={area.id || index} className={cls}>
+                {inner}
+              </div>
+            )
+          })}
         </Reveal>
 
         {note && <p className="mt-5 text-sm text-gray-500">{note}</p>}
