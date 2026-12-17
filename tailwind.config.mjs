@@ -128,7 +128,9 @@ const config = {
       },
       fontFamily: {
         sans: ['var(--font-open-sauce)', 'sans-serif'],
-        mono: ['var(--font-geist-mono)'],
+        // System monospace: Geist Mono was preloaded on every page (57KB) for
+        // a handful of spec/blueprint blocks.
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
         mechano: ['var(--font-ca-mechano)', 'sans-serif'],
       },
       fontSize: {

@@ -5,8 +5,6 @@
 // two trees exist.
 import type { Metadata } from 'next'
 import { cn } from '@/utilities/ui'
-import { GeistMono } from 'geist/font/mono'
-import { GeistSans } from 'geist/font/sans'
 import React from 'react'
 import { DynamicAdminBar } from '@/components/AdminBar/DynamicAdminBar'
 import { DeferredGTM } from '@/components/DeferredGTM'
@@ -23,6 +21,7 @@ import { WhatsAppButton } from '@/components/WhatsAppButton'
 import { PhoneButton } from '@/components/PhoneButton'
 import { SocialRailButtons } from '@/components/SocialRailButtons'
 import { ZohoAutoOpenGuard } from '@/components/ZohoAutoOpenGuard'
+import { PauseOffscreenAnimations } from '@/components/PauseOffscreenAnimations'
 import { HideOnEmployeePortal } from '@/components/HideOnEmployeePortal'
 import { LocaleLinkGuard } from '@/components/LocaleLinkGuard'
 import { TrackedContactLinks } from '@/components/TrackedContactLinks'
@@ -53,8 +52,6 @@ export async function RootLayoutContent({
   return (
     <html
       className={cn(
-        GeistSans.variable,
-        GeistMono.variable,
         caMechano.variable,
         notoSansArabic.variable,
         openSauceSans.variable,
@@ -96,6 +93,7 @@ export async function RootLayoutContent({
           <LocaleLinkGuard />
           <TrackedContactLinks />
           <ZohoAutoOpenGuard />
+          <PauseOffscreenAnimations />
           {/* No server-side draftMode() check here on purpose - reading it would
               force every page under this layout to render dynamically, which is
               exactly what this route structure exists to avoid. AdminBar fetches
