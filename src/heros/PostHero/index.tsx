@@ -23,8 +23,10 @@ export const PostHero: React.FC<{
   const readingTime = estimateReadingTime(content)
 
   return (
-    <div>
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-5">
+    // Phones: title first, then the share/date/Back row (it used to push the
+    // H1 and hero image ~380px down the screen). Desktop order unchanged.
+    <div className="flex flex-col">
+      <div className="order-2 flex flex-wrap items-center justify-between gap-4 pb-5 sm:order-1">
         <div className="flex flex-wrap items-center gap-4">
           {slug && <PostShareButtons slug={slug} />}
           {publishedAt && (
@@ -43,9 +45,9 @@ export const PostHero: React.FC<{
         </Link>
       </div>
 
-      <div className="border-t border-border" />
+      <div className="hidden border-t border-border sm:order-2 sm:block" />
 
-      <div className="pt-6 pb-8">
+      <div className="order-1 pb-5 sm:order-3 sm:pb-8 sm:pt-6">
         {categories && categories.length > 0 && (
           <div className="uppercase text-sm mb-4 font-semibold tracking-wide text-primary_red">
             {categories.map((category, index) => {
@@ -87,7 +89,7 @@ export const PostHero: React.FC<{
       </div>
 
       {hasHeroImage && (
-        <div className="mb-8 overflow-hidden rounded-2xl bg-gray-100">
+        <div className="order-3 mb-8 overflow-hidden rounded-2xl bg-gray-100 sm:order-4">
           <Media resource={heroImage} priority imgClassName="h-auto w-full" />
         </div>
       )}

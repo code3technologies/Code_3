@@ -36,7 +36,7 @@ export const CareersBlock: React.FC<Props> = ({
     <section className={cn('bg-white py-8 md:py-10', className)}>
       <div className="container mx-auto px-4 sm:px-6">
         <div className={cn('grid gap-10', showCultureCard && 'lg:grid-cols-2 lg:items-center')}>
-          <Reveal className="max-w-2xl">
+          <Reveal immediate className="max-w-2xl">
             {title && <Eyebrow>{title}</Eyebrow>}
             <h1 className="text-2xl md:text-3xl lg:text-4xl font-semibold tracking-tight text-foreground">
               {subtitle}
@@ -52,7 +52,7 @@ export const CareersBlock: React.FC<Props> = ({
           </Reveal>
 
           {showCultureCard && (
-            <Reveal delayMs={100}>
+            <Reveal immediate delayMs={100}>
               <div className="rounded-2xl bg-gray-50 p-8 md:p-10">
                 {cultureBadge && (
                   <span className="text-sm md:text-base font-semibold uppercase tracking-[0.12em] text-primary_red">

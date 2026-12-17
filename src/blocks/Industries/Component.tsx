@@ -20,7 +20,7 @@ function IndustryCard({ item }: { item: IndustryItem }) {
 
   return (
     <div
-      className="h-40 [perspective:1000px]"
+      className="h-40 w-36 flex-none snap-start [perspective:1000px] sm:w-auto"
       onMouseEnter={() => hasDescription && setFlipped(true)}
       onMouseLeave={() => setFlipped(false)}
       onClick={() => hasDescription && setFlipped((f) => !f)}
@@ -70,9 +70,11 @@ export const IndustriesBlock: React.FC<Props> = ({
           <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-foreground">{title}</h2>
         </Reveal>
 
+        {/* Phones: one swipeable row (15 cards in a 2-column grid were ~1,400px
+            of scrolling); the cut-off card at the edge signals there's more. */}
         <Reveal
           delayMs={100}
-          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"
+          className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 scrollbar-hide sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 md:grid-cols-4 lg:grid-cols-5"
         >
           {safeItems.map((item, i) => (
             <IndustryCard key={item.id || i} item={item} />

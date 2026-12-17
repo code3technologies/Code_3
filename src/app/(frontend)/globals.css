@@ -359,3 +359,51 @@
 body.mobile-menu-open [data-floating-cta] {
   display: none !important;
 }
+
+/* Phones/tablets: five stacked floating buttons (LinkedIn, Instagram, phone,
+   WhatsApp, chat) covered the right-hand third of the hero text. Drop the
+   social rail (the same links are in the footer) and shrink/tighten the
+   rest into a compact 48px stack: chat bubble (Zoho, ~44px at the bottom),
+   WhatsApp above it, phone above that. The buttons size themselves with
+   inline styles, hence !important. */
+@media (max-width: 1023px) {
+  [data-floating-cta='social'] {
+    display: none !important;
+  }
+  [data-floating-cta='phone'],
+  [data-floating-cta='whatsapp'] {
+    width: 48px !important;
+    height: 48px !important;
+  }
+  [data-floating-cta='phone'] svg,
+  [data-floating-cta='whatsapp'] svg {
+    width: 22px;
+    height: 22px;
+  }
+  [data-floating-cta='whatsapp'] {
+    bottom: 72px !important;
+  }
+  [data-floating-cta='phone'] {
+    bottom: 128px !important;
+  }
+  html:not([dir='rtl']) [data-floating-cta] {
+    right: 16px !important;
+  }
+  html[dir='rtl'] [data-floating-cta] {
+    left: 16px !important;
+  }
+  #zsiq_float {
+    right: 18px !important;
+  }
+  [dir='rtl'] #zsiq_float {
+    left: 18px !important;
+    right: auto !important;
+  }
+
+  /* iOS Safari zooms the page when a focused field's text is under 16px. */
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}

@@ -51,16 +51,18 @@ export async function TopBar({ locale }: { locale: Locale }) {
           {phone && (
             <a
               href={`tel:${phone.replace(/\s/g, '')}`}
-              className="flex items-center gap-1.5 whitespace-nowrap text-white/85 transition-colors hover:text-white"
+              className="flex h-9 items-center gap-1.5 whitespace-nowrap text-white/85 transition-colors hover:text-white"
             >
               <PhoneIcon />
-              {phone}
+              {/* Phone numbers are always left-to-right; without this the
+                  Arabic page's bidi algorithm flips it to "2547 504 50 971+". */}
+              <span dir="ltr">{phone}</span>
             </a>
           )}
           {email && (
             <ContactEmailLink
               email={email}
-              className="flex items-center gap-1.5 whitespace-nowrap text-white/85 transition-colors hover:text-white"
+              className="flex h-9 items-center gap-1.5 whitespace-nowrap text-white/85 transition-colors hover:text-white"
             >
               <MailIcon />
             </ContactEmailLink>
@@ -73,12 +75,14 @@ export async function TopBar({ locale }: { locale: Locale }) {
           )}
         </div>
 
+        {/* Label hidden on phones (dot kept, labelled for screen readers) so
+            the email address isn't cut off on a 360px screen. */}
         <div className="flex flex-none items-center gap-1.5 whitespace-nowrap text-white/85">
           <span className="relative flex h-2 w-2 flex-none">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
           </span>
-          We&apos;re Online
+          <span className="sr-only sm:not-sr-only">{locale === 'ar' ? 'متصلون الآن' : 'We’re Online'}</span>
         </div>
       </div>
     </div>

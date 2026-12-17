@@ -46,7 +46,7 @@ export function SocialRailButtons({ socialLinks }: { socialLinks?: Record<string
 
   return (
     <div
-      data-floating-cta
+      data-floating-cta="social"
       style={{
         position: 'fixed',
         bottom: '229px',

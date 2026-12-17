@@ -19,6 +19,7 @@ export function Reveal({
   delayMs = 0,
   direction = 'up',
   durationMs = 900,
+  immediate = false,
 }: {
   children: React.ReactNode
   className?: string
@@ -29,7 +30,13 @@ export function Reveal({
   // back when the browser considers it "painted" for Largest Contentful
   // Paint, which this project has specifically worked to keep fast.
   durationMs?: number
+  // Skip the fade entirely: for first-screen content (heroes). The scroll-
+  // driven fade starts every .reveal at opacity 0, so a hero wrapped in one
+  // isn't painted until the animation runs, which was the main cause of
+  // ~6s mobile LCP on service pages (the hero paragraph is the LCP element).
+  immediate?: boolean
 }) {
+  if (immediate) return <div className={className}>{children}</div>
   return (
     <div
       className={cn('reveal', className)}

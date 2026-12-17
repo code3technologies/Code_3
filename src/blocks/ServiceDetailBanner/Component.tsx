@@ -177,12 +177,13 @@ export const ServiceDetailBannerBlock: React.FC<Props> = ({
 
   const content = (
     <div className={cn('grid gap-10', showCard && 'lg:grid-cols-[1fr_360px] lg:items-start')}>
-      <Reveal className={cn('max-w-2xl', !showCard && 'lg:max-w-[calc(100%-420px)]')}>
+      <Reveal immediate className={cn('max-w-2xl', !showCard && 'lg:max-w-[calc(100%-420px)]')}>
         {backLinkLabel && backLinkUrl && (
           <Link
             href={backLinkUrl}
             className={cn(
-              'mb-3 flex w-fit items-center gap-1.5 text-sm font-medium transition-colors',
+              // Hidden on phones: the breadcrumb right above already links the parent.
+              'mb-3 hidden w-fit items-center gap-1.5 text-sm font-medium transition-colors sm:flex',
               animatedBackground
                 ? 'text-white/60 hover:text-white'
                 : 'text-gray-500 hover:text-primary_red',
@@ -239,7 +240,7 @@ export const ServiceDetailBannerBlock: React.FC<Props> = ({
       </Reveal>
 
       {showCard && (
-        <Reveal delayMs={100}>
+        <Reveal immediate delayMs={100}>
           <SideCards
             dark={animatedBackground}
             cards={[
