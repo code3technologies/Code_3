@@ -8,9 +8,9 @@ import { cn } from '@/utilities/ui'
 import { GeistMono } from 'geist/font/mono'
 import { GeistSans } from 'geist/font/sans'
 import React from 'react'
-import Script from 'next/script'
 import { DynamicAdminBar } from '@/components/AdminBar/DynamicAdminBar'
 import { DeferredGTM } from '@/components/DeferredGTM'
+import { DeferredClarity } from '@/components/DeferredClarity'
 import { Footer } from '@/Footer/Component'
 import { Header } from '@/Header/Component'
 import { Providers } from '@/providers'
@@ -68,18 +68,6 @@ export async function RootLayoutContent({
         <WebSiteSchema />
         <link href="/favicon.ico" rel="icon" sizes="32x32" />
         <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
-        {/* Microsoft Clarity heatmaps + session recordings. lazyOnload (not
-            afterInteractive) so it loads during browser idle time instead of
-            competing with hydration for main-thread time on first load. */}
-        <Script id="microsoft-clarity" strategy="lazyOnload">
-          {`
-            (function(c,l,a,r,i,t,y){
-                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-            })(window, document, "clarity", "script", "${CLARITY_PROJECT_ID}");
-          `}
-        </Script>
       </head>
       <body>
         <noscript>
@@ -101,6 +89,8 @@ export async function RootLayoutContent({
             so DeferredGTM loads it on the visitor's first real interaction
             instead - see that component for the tradeoff this makes. */}
         <DeferredGTM gtmId={GTM_ID} />
+        {/* Microsoft Clarity heatmaps + session recordings, deferred the same way. */}
+        <DeferredClarity projectId={CLARITY_PROJECT_ID} />
         <Providers>
           <LocaleLinkGuard />
           <TrackedContactLinks />
