@@ -4,6 +4,7 @@ import type { StaticImageData } from 'next/image'
 import { cn } from '@/utilities/ui'
 import NextImage, { getImageProps } from 'next/image'
 import React from 'react'
+import ReactDOM from 'react-dom'
 import type { Props as MediaProps } from '../types'
 import { cssVariables } from '@/cssVariables'
 import { getMediaUrl } from '@/utilities/getMediaUrl'
@@ -89,10 +90,22 @@ export const ImageMedia: React.FC<MediaProps> = (props) => {
         loading: priority ? undefined : loading,
         sizes: sizeFromProps || '(max-width: 768px) 100vw, 1200px',
       })
+      // getImageProps ignores `priority` for loading hints (unlike <NextImage>),
+      // so add them here: a <link rel="preload"> in the head plus fetchpriority,
+      // so the LCP hero starts downloading with the HTML instead of after it.
+      if (priority && optimized.src) {
+        ReactDOM.preload(optimized.src, {
+          as: 'image',
+          imageSrcSet: optimized.srcSet,
+          imageSizes: optimized.sizes,
+          fetchPriority: 'high',
+        })
+      }
       return (
         <picture className={cn(pictureClassName)}>
           <img
             {...optimized}
+            fetchPriority={priority ? 'high' : undefined}
             alt={externalAlt}
             className={cn(imgClassName)}
             style={
