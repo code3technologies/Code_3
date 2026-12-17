@@ -23,6 +23,7 @@ export function PhoneButton() {
 
   return (
     <a
+      data-floating-cta
       href={`tel:${PHONE_NUMBER}`}
       aria-label="Call CODE3"
       style={{

@@ -160,8 +160,25 @@ export default function MobileMenu({
   cartItems,
   openCart,
 }: MobileMenuProps) {
+  // While open: hide the floating call/WhatsApp/social buttons (they would
+  // cover the menu's buttons) and stop the page behind from scrolling.
+  React.useEffect(() => {
+    document.body.classList.add('mobile-menu-open')
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.classList.remove('mobile-menu-open')
+      document.body.style.overflow = prevOverflow
+    }
+  }, [])
+
   return (
-    <div className="lg:hidden fixed inset-0 h-screen z-40">
+    // The header's backdrop-blur makes this "fixed" panel position against the
+    // header, which sits 2.25rem (top-9) below the top bar - so a full 100vh
+    // panel pushed its bottom (Login, Contact Us) off the screen. Use the
+    // visible viewport height (dvh, accounts for mobile browser toolbars)
+    // minus that offset, plus the iPhone home-bar safe area.
+    <div className="lg:hidden fixed inset-x-0 top-0 z-40 h-[calc(100dvh-2.25rem)] pb-[env(safe-area-inset-bottom)]">
       <div
         className="space-y-3 flex flex-col h-full"
         style={{
@@ -170,10 +187,12 @@ export default function MobileMenu({
       >
         {/* Mobile Logo and Close Button */}
         <div className="px-6 py-3 flex items-center justify-between bg-white">
-          <Logo logo={logo} href="/" width={70} height={45} loading="eager" priority="high" alt="Company Logo" />
+          <div className="w-[8rem] flex-shrink-0">
+            <Logo logo={logo} href="/" width={70} height={45} loading="eager" priority="high" alt="Company Logo" />
+          </div>
           <button
             onClick={closeMobileMenu}
-            className="text-black transition-transform duration-300 hover:scale-110"
+            className="-m-2.5 flex h-11 w-11 items-center justify-center text-black transition-transform duration-300 hover:scale-110"
             aria-label="Close menu"
           >
             <X className="w-6 h-6" />

@@ -28,6 +28,7 @@ export function WhatsAppButton() {
 
   return (
     <a
+      data-floating-cta
       href={href}
       target="_blank"
       rel="noopener noreferrer"
