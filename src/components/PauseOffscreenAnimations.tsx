@@ -10,35 +10,48 @@ import { useEffect } from 'react'
 // inside every <section>/<footer> that is out of view and resumes them as it
 // comes back. Nothing visible changes.
 //
-// Uses the Web Animations API (Animation.pause/play) rather than toggling an
-// attribute + CSS rule: an attribute on a section invalidated styles for its
-// whole subtree (~2,100 elements, ~190ms on a throttled phone) on every
-// toggle, i.e. while scrolling.
+// Uses the Web Animations API (Animation.pause/play), not an attribute + CSS
+// rule: an attribute on a section invalidated styles for its whole subtree
+// (~2,100 elements) on every toggle. Kept cheap during page load: nothing
+// starts until the browser is idle, one document.getAnimations() call per
+// batch of visibility changes (not one per section), and on-screen sections
+// cost nothing unless they were previously paused.
 export function PauseOffscreenAnimations() {
   useEffect(() => {
-    if (!('IntersectionObserver' in window) || typeof Element.prototype.getAnimations !== 'function') return
+    if (!('IntersectionObserver' in window) || typeof document.getAnimations !== 'function') return
 
-    const isLooping = (a: Animation) => {
-      const timing = a.effect?.getComputedTiming()
-      return timing?.iterations === Infinity
+    const paused = new Map<Element, Animation[]>()
+
+    const onEntries = (entries: IntersectionObserverEntry[]) => {
+      const leaving: Element[] = []
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          const list = paused.get(e.target)
+          if (list) {
+            for (const a of list) if (a.playState === 'paused') a.play()
+            paused.delete(e.target)
+          }
+        } else if (!paused.has(e.target)) {
+          leaving.push(e.target)
+        }
+      }
+      if (leaving.length === 0) return
+
+      // One pass over the page's animations for the whole batch.
+      const looping = document
+        .getAnimations()
+        .filter((a) => a.playState === 'running' && a.effect?.getComputedTiming().iterations === Infinity)
+      for (const section of leaving) {
+        const inside = looping.filter((a) => {
+          const target = (a.effect as KeyframeEffect | null)?.target
+          return !!target && section.contains(target)
+        })
+        for (const a of inside) a.pause()
+        paused.set(section, inside)
+      }
     }
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          const anims = e.target.getAnimations({ subtree: true }).filter(isLooping)
-          for (const a of anims) {
-            if (e.isIntersecting) {
-              if (a.playState === 'paused') a.play()
-            } else if (a.playState === 'running') {
-              a.pause()
-            }
-          }
-        }
-      },
-      // Resume a little before a section scrolls into view.
-      { rootMargin: '200px 0px' },
-    )
+    const io = new IntersectionObserver(onEntries, { rootMargin: '200px 0px' })
 
     const observed = new WeakSet<Element>()
     const observeAll = () => {
@@ -49,23 +62,34 @@ export function PauseOffscreenAnimations() {
         }
       })
     }
-    observeAll()
 
-    // Pick up sections added later (client-side navigation, lazy blocks).
-    let queued = false
-    const mo = new MutationObserver(() => {
-      if (queued) return
-      queued = true
-      requestAnimationFrame(() => {
-        queued = false
-        observeAll()
+    let mo: MutationObserver | null = null
+    const start = () => {
+      observeAll()
+      // Pick up sections added later (client-side navigation, lazy blocks).
+      let queued = false
+      mo = new MutationObserver(() => {
+        if (queued) return
+        queued = true
+        requestAnimationFrame(() => {
+          queued = false
+          observeAll()
+        })
       })
-    })
-    mo.observe(document.body, { childList: true, subtree: true })
+      mo.observe(document.body, { childList: true, subtree: true })
+    }
+
+    // Wait for idle so this never adds to load-time main-thread work.
+    const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number })
+      .requestIdleCallback
+    const handle = ric ? ric(start, { timeout: 4000 }) : window.setTimeout(start, 2500)
 
     return () => {
+      const cic = (window as unknown as { cancelIdleCallback?: (h: number) => void }).cancelIdleCallback
+      if (ric && cic) cic(handle)
+      else window.clearTimeout(handle)
       io.disconnect()
-      mo.disconnect()
+      mo?.disconnect()
     }
   }, [])
 
