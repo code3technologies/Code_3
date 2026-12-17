@@ -353,3 +353,9 @@
 /* ============================= */
 /* END OF FILE                    */
 /* ============================= */
+
+/* Floating call/WhatsApp/social buttons sit above everything (z 9999); hide
+   them while the mobile menu is open so they don't cover its buttons. */
+body.mobile-menu-open [data-floating-cta] {
+  display: none !important;
+}

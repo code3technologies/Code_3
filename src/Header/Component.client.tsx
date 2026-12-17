@@ -30,7 +30,7 @@ import type {
 // clicking the toggle and the overlay appearing on a throttled connection.
 const MobileMenu = dynamic(() => import('./MobileMenu'), {
   ssr: false,
-  loading: () => <div className="lg:hidden fixed inset-0 h-screen z-40 bg-black/20" />,
+  loading: () => <div className="lg:hidden fixed inset-x-0 top-0 z-40 h-[calc(100dvh-2.25rem)] bg-black/20" />,
 })
 const InfraMegaMenu = dynamic(() => import('./InfraMegaMenu'), {
   ssr: false,
@@ -429,7 +429,11 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({
 
           {/* Mobile Hamburger */}
           <div className="lg:hidden flex items-center space-x-2 rtl:space-x-reverse">
-            <button onClick={() => setShowMobileMenu(!showMobileMenu)} aria-label="Toggle menu">
+            <button
+              onClick={() => setShowMobileMenu(!showMobileMenu)}
+              aria-label="Toggle menu"
+              className="-m-2.5 flex h-11 w-11 items-center justify-center"
+            >
               {showMobileMenu ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
