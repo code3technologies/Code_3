@@ -13,13 +13,18 @@ export const caMechano = localFont({
 // once its .ttf files downloaded, reflowing every piece of text on the page
 // simultaneously (a large, measured CLS regression). next/font/local
 // auto-generates a metrics-matched fallback face so the swap is visually inert.
+//
+// WOFF2, converted from the original .ttf files (2026-12-17): ~24KB per
+// weight instead of ~31KB (brotli-served TTF), and all of these are
+// preloaded, so they compete with the hero on mobile. The 800 weight was
+// dropped (font-extrabold appears only 7 times sitewide and renders with
+// the 700 face, the nearest available weight).
 export const openSauceSans = localFont({
   src: [
-    { path: '../public/fonts/open-sauce/OpenSauceSans-Regular.ttf', weight: '400', style: 'normal' },
-    { path: '../public/fonts/open-sauce/OpenSauceSans-Medium.ttf', weight: '500', style: 'normal' },
-    { path: '../public/fonts/open-sauce/OpenSauceSans-SemiBold.ttf', weight: '600', style: 'normal' },
-    { path: '../public/fonts/open-sauce/OpenSauceSans-Bold.ttf', weight: '700', style: 'normal' },
-    { path: '../public/fonts/open-sauce/OpenSauceSans-ExtraBold.ttf', weight: '800', style: 'normal' },
+    { path: '../public/fonts/open-sauce/OpenSauceSans-Regular.woff2', weight: '400', style: 'normal' },
+    { path: '../public/fonts/open-sauce/OpenSauceSans-Medium.woff2', weight: '500', style: 'normal' },
+    { path: '../public/fonts/open-sauce/OpenSauceSans-SemiBold.woff2', weight: '600', style: 'normal' },
+    { path: '../public/fonts/open-sauce/OpenSauceSans-Bold.woff2', weight: '700', style: 'normal' },
   ],
   variable: '--font-open-sauce',
   display: 'swap',

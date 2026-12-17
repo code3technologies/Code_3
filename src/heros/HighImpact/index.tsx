@@ -419,12 +419,13 @@ export const HighImpactHero: React.FC<Page['hero']> = ({ links, HeroText, subTex
           />
         )}
         {/* Grain, blended over the gradient - see GRAIN_BG comment above.
-            Slowly panned (background-position, not transform, so it doesn't
-            need its own extra wrapper element) rather than held static -
-            reads as a living texture instead of a flat filter. */}
+            Static: it used to pan via background-position, which re-rendered
+            the SVG noise filter across the whole hero every frame - measured
+            at ~2.4s of main thread per 6s on a throttled phone, for a texture
+            at 5% opacity whose motion was barely perceptible. */}
         <div
           aria-hidden
-          className="hero-grain-pan pointer-events-none absolute inset-0 opacity-[0.05] mix-blend-overlay"
+          className="pointer-events-none absolute inset-0 opacity-[0.05] mix-blend-overlay"
           style={{ backgroundImage: GRAIN_BG, backgroundSize: '160% 160%' }}
         />
         {/* Sparse sparkle points */}
@@ -489,11 +490,6 @@ export const HighImpactHero: React.FC<Page['hero']> = ({ links, HeroText, subTex
                 50% { background-position: 100% 50%; }
                 100% { background-position: 0% 50%; }
               }
-              .hero-grain-pan { animation: hero-grain-pan 40s linear infinite; }
-              @keyframes hero-grain-pan {
-                0% { background-position: 0% 0%; }
-                100% { background-position: 100% 100%; }
-              }
               .hero-badge-spin { animation: hero-badge-spin 4s linear infinite; }
               @keyframes hero-badge-spin {
                 0% { transform: rotate(0deg); }
@@ -514,7 +510,7 @@ export const HighImpactHero: React.FC<Page['hero']> = ({ links, HeroText, subTex
                 to { opacity: 1; }
               }
               @media (prefers-reduced-motion: reduce) {
-                .hero-shimmer-text, .hero-grain-pan, .hero-badge-spin, .hero-bg-breathe, .hero-network-line line, .hero-word-fade { animation: none; }
+                .hero-shimmer-text, .hero-badge-spin, .hero-bg-breathe, .hero-network-line line, .hero-word-fade { animation: none; }
               }
             `}</style>
 
