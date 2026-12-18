@@ -31,13 +31,13 @@ export const Breadcrumbs = ({ items }: { items: BreadcrumbItem[] }) => {
         // eslint-disable-next-line react/no-danger
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <ol className="container mx-auto flex flex-wrap items-center gap-x-2 gap-y-1 px-4 py-2 text-xs text-gray-500 sm:px-6">
+      <ol className="container mx-auto flex flex-wrap items-center gap-x-2 gap-y-0 px-4 py-1 text-xs text-gray-500 sm:px-6">
         {items.map((item, index) => {
           const isLast = index === items.length - 1
           return (
             <li key={`${item.name}-${index}`} className="flex items-center gap-2">
               {item.href && !isLast ? (
-                <Link href={item.href} className="transition-colors hover:text-primary_red">
+                <Link href={item.href} className="inline-block py-1 transition-colors hover:text-primary_red">
                   {item.name}
                 </Link>
               ) : (

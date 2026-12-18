@@ -63,7 +63,7 @@ export const BlogScrollBlock: React.FC<Props> = async ({
           {viewAllUrl && (
             <Link
               href={viewAllUrl}
-              className="text-sm font-semibold text-primary_red hover:text-primary_red/80 transition-colors whitespace-nowrap"
+              className="inline-block py-1.5 text-sm font-semibold text-primary_red hover:text-primary_red/80 transition-colors whitespace-nowrap"
             >
               {viewAllLabel || 'View All Posts'} &rarr;
             </Link>
