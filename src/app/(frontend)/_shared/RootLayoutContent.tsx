@@ -100,7 +100,8 @@ export async function RootLayoutContent({
               its own preview state client-side from /api/draft-status instead. */}
           <DynamicAdminBar />
           <Header locale={locale} />
-          {children}
+          {/* Main landmark for screen readers and Lighthouse; plain block, no styling. */}
+          <main id="main-content">{children}</main>
           <Footer locale={locale} />
           <HideOnEmployeePortal>
             <PhoneButton />

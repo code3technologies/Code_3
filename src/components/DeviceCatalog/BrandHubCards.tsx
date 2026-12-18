@@ -56,12 +56,13 @@ export function BrandHubCards({
             </Link>
 
             {devices.length > 0 && (
-              <ul className="border-t border-border px-4 py-3 space-y-1.5 text-left">
+              <ul className="border-t border-border px-4 py-2 text-left">
                 {devices.map((device) => (
                   <li key={device.slug}>
+                    {/* py-1.5 keeps each link a 28px tap target on phones */}
                     <Link
                       href={`/service/device/${device.slug}`}
-                      className="block text-xs text-gray-600 hover:text-primary_red"
+                      className="block py-1.5 text-xs text-gray-600 hover:text-primary_red"
                     >
                       {device.title}
                     </Link>

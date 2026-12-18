@@ -48,7 +48,7 @@ export const CaseStudiesBlock: React.FC<CaseStudiesBlockProps & { locale?: Local
         )}
 
         <div className="mt-8 text-center">
-          <Link href={`${prefix}/case-studies`} className="text-sm font-semibold text-primary_red hover:underline">
+          <Link href={`${prefix}/case-studies`} className="inline-block py-1.5 text-sm font-semibold text-primary_red hover:underline">
             {ctaLabel || 'View all case studies'} →
           </Link>
         </div>
