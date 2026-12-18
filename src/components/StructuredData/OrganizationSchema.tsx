@@ -5,6 +5,10 @@ import { getGoogleReviews } from '@/blocks/Testimonials/getGoogleReviews'
 import { UAE_AREA_SERVED } from '@/utilities/uaeAreaServed'
 import type { Footer, Header, Media } from '@/payload-types'
 
+// Add a profile here only after checking its public page shows the current
+// address (Office 105, Bayan Building, Dubai Investment Park).
+const DIRECTORY_PROFILES = ['https://enterpriseleague.com/company/code3-technologies']
+
 // Sitewide ProfessionalService/LocalBusiness structured data - one script in
 // the root layout covers every page, so search engines and AI answer
 // engines can reliably resolve "who is CODE3" (name, contact info, socials)
@@ -35,6 +39,10 @@ export const OrganizationSchema = async () => {
     socialLinks?.twitter,
     socialLinks?.youtube,
     socialLinks?.googleBusiness,
+    // Third-party business profiles with matching name/address/phone. AI answer
+    // engines lean on directory profiles to confirm a company exists, so list
+    // only verified profiles whose NAP matches the site.
+    ...DIRECTORY_PROFILES,
   ]
     .filter((url): url is string => Boolean(url))
     // Clean profile URLs only: drop tracking parameters (?igsh=...) and
