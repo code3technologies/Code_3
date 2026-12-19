@@ -266,6 +266,20 @@ const redirects = async () => {
       destination: '/posts/how-to-choose-it-company-dubai',
       permanent: true,
     },
+    // Old URLs still listed as 404 under "Crawled - currently not indexed" in
+    // Search Console (Dec 2026). Two are old /service/ slugs that don't match
+    // the "-dubai-uae" pattern; the rest are top-level pages from the original
+    // site. Each points at the page that now covers the topic.
+    { source: '/service/it-amc-services', destination: '/service/it-amc-dubai-uae', permanent: true },
+    {
+      source: '/service/biometric-access-control',
+      destination: '/service/access-control-and-bio-metric-attendance-system-dubai-uae',
+      permanent: true,
+    },
+    { source: '/network-infrastructure', destination: '/service/network-infrastructure-dubai-uae', permanent: true },
+    { source: '/unified-communication', destination: '/service/unified-communication-dubai-uae', permanent: true },
+    { source: '/professional-services', destination: '/service/professional-services-dubai-uae', permanent: true },
+    { source: '/endpoint-security', destination: '/service/endpoint-security-dubai-uae', permanent: true },
   ]
 
   // Next.js redirects run before middleware, so the /ar/ copies of the legacy
