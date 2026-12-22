@@ -51,7 +51,7 @@ export default async function DeviceDetailPage({ params: paramsPromise }: Args) 
 }
 
 export async function generateMetadata({ params: paramsPromise }: Args): Promise<Metadata> {
-  const { slug } = await paramsPromise
+  const { locale, slug } = await paramsPromise
   const device = await getCachedDeviceBySlug(slug)
 
   if (!device) {
@@ -67,5 +67,9 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
       canonical: path,
       languages: { en: path, 'x-default': path },
     },
+    // Device pages have no Arabic translation, so /ar copies show the English
+    // page. They already canonicalise to English; noindex them too, the same
+    // way generateMeta treats untranslated /ar service pages.
+    ...(locale === 'ar' ? { robots: { index: false, follow: true } } : {}),
   }
 }
