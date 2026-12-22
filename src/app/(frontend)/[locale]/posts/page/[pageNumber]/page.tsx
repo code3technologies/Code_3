@@ -38,6 +38,18 @@ export default async function Page({ params: paramsPromise }: Args) {
       depth: 1,
       pagination: false,
       sort: '-publishedAt',
+      // Only the fields the cards need: without this every post body ships in
+      // the page payload (1.7 MB of HTML for a 9-card page).
+      select: {
+        title: true,
+        slug: true,
+        categories: true,
+        meta: true,
+        heroImage: true,
+        publishedAt: true,
+        populatedAuthors: true,
+        authors: true,
+      },
       overrideAccess: false,
     }),
     payload.find({
