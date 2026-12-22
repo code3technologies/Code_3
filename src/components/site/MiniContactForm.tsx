@@ -6,8 +6,52 @@ import { getClientSideURL } from '@/utilities/getURL'
 import { reportContactConversion } from '@/utilities/reportConversion'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/utilities/ui'
+import { useIsArabic } from '@/utilities/useIsArabic'
 
 const COMPANY_SIZE_OPTIONS = ['0-9', '10-24', '25-49', '50-100', '100+'] as const
+
+const STRINGS = {
+  en: {
+    title: 'Quick Enquiry',
+    submit: 'Send Enquiry',
+    message: 'How can we help?',
+    fullname: 'Full name',
+    email: 'Email address',
+    phone: 'Phone number',
+    companySize: 'Company size',
+    employees: 'employees',
+    sending: 'Sending...',
+    genericError: 'Something went wrong. Please try again.',
+    thanks: 'Thanks for reaching out!',
+    followUp: 'Our team will get back to you shortly.',
+    another: 'Send another message',
+    errFullname: 'Full name is required.',
+    errEmail: 'A valid email is required.',
+    errPhone: 'A valid phone number is required.',
+    errCompanySize: 'Please select your company size.',
+    errMessage: 'Please add a short message.',
+  },
+  ar: {
+    title: 'استفسار سريع',
+    submit: 'إرسال الاستفسار',
+    message: 'كيف يمكننا مساعدتكم؟',
+    fullname: 'الاسم الكامل',
+    email: 'البريد الإلكتروني',
+    phone: 'رقم الهاتف',
+    companySize: 'حجم الشركة',
+    employees: 'موظف',
+    sending: 'جارٍ الإرسال...',
+    genericError: 'حدث خطأ ما. يرجى المحاولة مرة أخرى.',
+    thanks: 'شكراً لتواصلكم معنا!',
+    followUp: 'سيتواصل معكم فريقنا قريباً.',
+    another: 'إرسال رسالة أخرى',
+    errFullname: 'الاسم الكامل مطلوب.',
+    errEmail: 'يرجى إدخال بريد إلكتروني صحيح.',
+    errPhone: 'يرجى إدخال رقم هاتف صحيح.',
+    errCompanySize: 'يرجى اختيار حجم شركتكم.',
+    errMessage: 'يرجى كتابة رسالة قصيرة.',
+  },
+} as const
 
 type FormValues = {
   fullname: string
@@ -19,11 +63,11 @@ type FormValues = {
 
 export function MiniContactForm({
   className,
-  title = 'Quick Enquiry',
+  title: titleProp,
   description,
   showCompanySize = false,
-  submitLabel = 'Send Enquiry',
-  messagePlaceholder = 'How can we help?',
+  submitLabel: submitLabelProp,
+  messagePlaceholder: messagePlaceholderProp,
   onDark = false,
 }: {
   className?: string
@@ -36,6 +80,11 @@ export function MiniContactForm({
   /** Glass styling for use over a dark hero background. */
   onDark?: boolean
 }) {
+  const t = STRINGS[useIsArabic() ? 'ar' : 'en']
+  const title = titleProp || t.title
+  const submitLabel = submitLabelProp || t.submit
+  const messagePlaceholder = messagePlaceholderProp || t.message
+
   const {
     register,
     handleSubmit,
@@ -62,7 +111,7 @@ export function MiniContactForm({
       const formId = formData?.docs?.[0]?.id
 
       if (!formId) {
-        setError('Something went wrong. Please try again.')
+        setError(t.genericError)
         setIsLoading(false)
         return
       }
@@ -85,7 +134,7 @@ export function MiniContactForm({
 
       if (!req.ok) {
         const res = await req.json().catch(() => null)
-        setError(res?.errors?.[0]?.message || 'Something went wrong. Please try again.')
+        setError(res?.errors?.[0]?.message || t.genericError)
         setIsLoading(false)
         return
       }
@@ -94,10 +143,10 @@ export function MiniContactForm({
       setIsLoading(false)
       reportContactConversion('mini_contact_form')
     } catch {
-      setError('Something went wrong. Please try again.')
+      setError(t.genericError)
       setIsLoading(false)
     }
-  }, [])
+  }, [t, title, showCompanySize])
 
   // Glass styling is scoped to `lg:` because the form only floats over the
   // dark hero on desktop — on mobile it renders as a normal light section.
@@ -115,9 +164,9 @@ export function MiniContactForm({
   if (hasSubmitted) {
     return (
       <div className={cn(cardClass, 'p-6', className)}>
-        <p className={cn('text-sm font-medium text-foreground', onDark && 'lg:text-white')}>Thanks for reaching out!</p>
+        <p className={cn('text-sm font-medium text-foreground', onDark && 'lg:text-white')}>{t.thanks}</p>
         <p className={cn('mt-1 text-sm text-gray-600', onDark && 'lg:text-white/70')}>
-          Our team will get back to you shortly.
+          {t.followUp}
         </p>
         <button
           type="button"
@@ -127,7 +176,7 @@ export function MiniContactForm({
           }}
           className={cn('mt-3 text-sm font-semibold text-primary_red hover:underline', onDark && 'lg:text-white')}
         >
-          Send another message
+          {t.another}
         </button>
       </div>
     )
@@ -144,27 +193,27 @@ export function MiniContactForm({
         <div>
           <input
             type="text"
-            placeholder="Full name"
+            placeholder={t.fullname}
             {...register('fullname', { required: true })}
             className={fieldClassName}
           />
-          {errors.fullname && <p className={cn("mt-1 text-xs", errorTextClass)}>Full name is required.</p>}
+          {errors.fullname && <p className={cn("mt-1 text-xs", errorTextClass)}>{t.errFullname}</p>}
         </div>
 
         <div>
           <input
             type="email"
-            placeholder="Email address"
+            placeholder={t.email}
             {...register('email', { required: true, pattern: /^\S+@\S+$/i })}
             className={fieldClassName}
           />
-          {errors.email && <p className={cn("mt-1 text-xs", errorTextClass)}>A valid email is required.</p>}
+          {errors.email && <p className={cn("mt-1 text-xs", errorTextClass)}>{t.errEmail}</p>}
         </div>
 
         <div>
           <input
             type="tel"
-            placeholder="Phone number"
+            placeholder={t.phone}
             {...register('phone', {
               required: true,
               pattern: /^[0-9+\s]+$/,
@@ -172,7 +221,7 @@ export function MiniContactForm({
             })}
             className={fieldClassName}
           />
-          {errors.phone && <p className={cn("mt-1 text-xs", errorTextClass)}>A valid phone number is required.</p>}
+          {errors.phone && <p className={cn("mt-1 text-xs", errorTextClass)}>{t.errPhone}</p>}
         </div>
 
         {showCompanySize && (
@@ -180,19 +229,19 @@ export function MiniContactForm({
             <select
               defaultValue=""
               {...register('companySize', { required: true })}
-              aria-label="Company size"
+              aria-label={t.companySize}
               className={cn(fieldClassName, 'text-gray-900', onDark && 'lg:text-white [&>option]:text-gray-900')}
             >
               <option value="" disabled>
-                Company size
+                {t.companySize}
               </option>
               {COMPANY_SIZE_OPTIONS.map((size) => (
                 <option key={size} value={size}>
-                  {size} employees
+                  {size} {t.employees}
                 </option>
               ))}
             </select>
-            {errors.companySize && <p className={cn("mt-1 text-xs", errorTextClass)}>Please select your company size.</p>}
+            {errors.companySize && <p className={cn("mt-1 text-xs", errorTextClass)}>{t.errCompanySize}</p>}
           </div>
         )}
 
@@ -203,13 +252,13 @@ export function MiniContactForm({
             {...register('message', { required: true })}
             className={cn(fieldClassName, 'resize-none')}
           />
-          {errors.message && <p className={cn("mt-1 text-xs", errorTextClass)}>Please add a short message.</p>}
+          {errors.message && <p className={cn("mt-1 text-xs", errorTextClass)}>{t.errMessage}</p>}
         </div>
 
         {error && <p className={cn("text-xs", errorTextClass)}>{error}</p>}
 
         <Button type="submit" variant="default" disabled={isLoading} className="w-full disabled:opacity-50">
-          {isLoading ? 'Sending...' : submitLabel}
+          {isLoading ? t.sending : submitLabel}
         </Button>
       </form>
     </div>

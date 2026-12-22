@@ -1,10 +1,17 @@
+'use client'
+
 import { cn } from '@/utilities/ui'
+import { useIsArabic } from '@/utilities/useIsArabic'
 import { ArrowLeft, ArrowRight, type LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 // The sidebar reuses the exact gradient from the site's own "IT Infra
 // Services" mega-menu rail, so the wizard frame is filled with a pattern
 // already established elsewhere on the site rather than an invented one.
+function stepLabel(isAr: boolean, current: number, total: number) {
+  return isAr ? `الخطوة ${current + 1} من ${total}` : `Step ${current + 1} of ${total}`
+}
+
 const SIDEBAR_GRADIENT = 'linear-gradient(160deg, #b3121f 0%, #d7213c 45%, #6e0d17 100%)'
 
 export function EstimatorWizardFrame({
@@ -18,6 +25,7 @@ export function EstimatorWizardFrame({
   total: number
   children: ReactNode
 }) {
+  const isAr = useIsArabic()
   const pct = ((current + 1) / total) * 100
   return (
     <div className="flex flex-col sm:flex-row">
@@ -25,7 +33,7 @@ export function EstimatorWizardFrame({
       <div className="border-b border-gray-100 p-6 sm:hidden">
         <div className="mb-2 flex items-center justify-between text-xs font-medium text-gray-500">
           <span>
-            Step {current + 1} of {total}
+            {stepLabel(isAr, current, total)}
           </span>
           <span>{Math.round(pct)}%</span>
         </div>
@@ -47,7 +55,7 @@ export function EstimatorWizardFrame({
             <Icon className="h-7 w-7" />
           </span>
           <div className="mt-6 text-sm font-semibold uppercase tracking-wider text-white/70">
-            Step {current + 1} of {total}
+            {stepLabel(isAr, current, total)}
           </div>
           <div className="mt-1 text-2xl font-bold">{Math.round(pct)}%</div>
         </div>
@@ -65,6 +73,7 @@ export function EstimatorWizardFrame({
 }
 
 export function WizardBackLink({ show, onBack }: { show: boolean; onBack: () => void }) {
+  const isAr = useIsArabic()
   if (!show) return null
   return (
     <div className="mt-8">
@@ -73,8 +82,8 @@ export function WizardBackLink({ show, onBack }: { show: boolean; onBack: () => 
         onClick={onBack}
         className="inline-flex items-center gap-1.5 rounded-full px-2 py-3 text-base font-semibold text-gray-500 transition-all active:scale-95 hover:text-foreground"
       >
-        <ArrowLeft className="h-4 w-4" />
-        Back
+        <ArrowLeft className="h-4 w-4 rtl:rotate-180" />
+        {isAr ? 'رجوع' : 'Back'}
       </button>
     </div>
   )
@@ -93,6 +102,7 @@ export function WizardNav({
   nextLabel: string
   nextDisabled: boolean
 }) {
+  const isAr = useIsArabic()
   return (
     <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
       {showBack ? (
@@ -101,8 +111,8 @@ export function WizardNav({
           onClick={onBack}
           className="inline-flex flex-none items-center gap-1.5 rounded-full px-2 py-3 text-base font-semibold text-gray-500 transition-all active:scale-95 hover:text-foreground"
         >
-          <ArrowLeft className="h-4 w-4" />
-          Back
+          <ArrowLeft className="h-4 w-4 rtl:rotate-180" />
+          {isAr ? 'رجوع' : 'Back'}
         </button>
       ) : (
         <span />
@@ -117,7 +127,7 @@ export function WizardNav({
         )}
       >
         {nextLabel}
-        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" />
       </button>
     </div>
   )
