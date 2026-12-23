@@ -3,6 +3,7 @@ import React, { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Search } from 'lucide-react'
 import type { ProductBrandData } from './types'
+import { useIsArabic } from '@/utilities/useIsArabic'
 
 export const HeaderSearchBox = ({
   className = 'w-28 lg:w-36',
@@ -63,14 +64,16 @@ export const HeaderSearchBox = ({
     router.push(`/search?q=${encodeURIComponent(trimmed)}`)
   }
 
+  const isAr = useIsArabic()
+
   return (
     <form onSubmit={onSubmit} className={`flex items-center rounded-full border border-border bg-white ${className}`}>
       <input
         type="search"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder="Search..."
-        aria-label="Search"
+        placeholder={isAr ? 'بحث...' : 'Search...'}
+        aria-label={isAr ? 'بحث' : 'Search'}
         className="w-full min-w-0 flex-1 bg-transparent px-4 py-1.5 text-sm text-foreground outline-none placeholder:text-gray-400"
       />
       <button

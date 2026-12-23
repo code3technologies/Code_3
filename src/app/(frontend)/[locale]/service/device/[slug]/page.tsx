@@ -59,9 +59,14 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
   }
 
   const path = `/service/device/${slug}`
+  // The full pattern runs to 70+ characters for long model names, which Google
+  // truncates; fall back to a shorter form (keeping the brand) when it would.
+  const fullTitle = `${device.title} | ${device.brand} Video Conferencing | CODE3`
+  const brandInTitle = device.brand && device.title.toLowerCase().includes(String(device.brand).toLowerCase())
+  const shortTitle = brandInTitle ? `${device.title} in Dubai | CODE3` : `${device.brand} ${device.title} | CODE3`
 
   return {
-    title: `${device.title} | ${device.brand} Video Conferencing | CODE3`,
+    title: fullTitle.length <= 60 ? fullTitle : shortTitle,
     description: `${device.title} - genuine ${device.brand} video conferencing hardware for ${device.roomSize?.toLowerCase()} rooms. Request a quote from CODE3 Technologies.`,
     alternates: {
       canonical: path,

@@ -97,7 +97,7 @@ export const Footer: GlobalConfig = {
           type: 'text',
           label: 'Google Map Embed URL',
           defaultValue:
-            'https://maps.google.com/maps?q=CODE3%20Technologies%2C%20Office%20209%2C%20AL%20Mozna%20Building%2C%20Dubai%2C%20United%20Arab%20Emirates&t=&z=15&ie=UTF8&iwloc=&output=embed',
+            'https://maps.google.com/maps?q=CODE3%20Technologies%2C%20Office%20105%2C%20Bayan%20Building%2C%20Dubai%20Investment%20Park%20First%2C%20Dubai%2C%20United%20Arab%20Emirates&t=&z=15&ie=UTF8&iwloc=&output=embed',
           admin: {
             description:
               'Paste the iframe "src" URL from Google Maps: open the location on Google Maps → Share → Embed a map → Copy HTML, then take just the src="..." value.',
