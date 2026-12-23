@@ -52,6 +52,12 @@ function ClockIcon() {
   )
 }
 
+const STEPS_AR = [
+  { title: 'تتواصل معنا', description: 'أرسل النموذج أو تواصل معنا مباشرة، بالطريقة الأسهل لك.' },
+  { title: 'نراجع متطلباتك', description: 'يدرس فريقنا ما تحتاجه ويتابع معك لفهمه بشكل صحيح.' },
+  { title: 'نقترح الحل المناسب', description: 'لا عروض عامة، بل توصية مبنية على طبيعة عملك الفعلية.' },
+]
+
 const STEPS = [
   { title: 'You reach out', description: 'Submit the form or contact us directly - whichever is easiest for you.' },
   { title: 'We review your requirement', description: 'Our team looks at what you need and follows up to understand it properly.' },
@@ -167,10 +173,10 @@ export const ContactUsBlock: React.FC<Props> = async ({
 
             <div className="mt-10">
               <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-500">
-                What Happens Next
+                {locale === 'ar' ? 'ماذا يحدث بعد ذلك' : 'What Happens Next'}
               </h2>
               <ol className="mt-4 space-y-4">
-                {STEPS.map((step, i) => (
+                {(locale === 'ar' ? STEPS_AR : STEPS).map((step, i) => (
                   <li key={step.title} className="flex gap-3">
                     <span className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-foreground text-xs font-semibold text-white">
                       {i + 1}

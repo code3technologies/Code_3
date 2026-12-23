@@ -245,6 +245,21 @@ const blockComponents = {
   pricingFactors: PricingFactorsBlock,
 }
 
+function slimCurrentPage(page: Page | null | undefined): Page | null {
+  if (!page) return null
+  const parent = (page as unknown as { parentService?: string | { id: string; slug?: string | null; title?: string | null } | null })
+    .parentService
+  return {
+    id: page.id,
+    slug: page.slug,
+    title: page.title,
+    serviceCategory: page.serviceCategory,
+    designStyle: page.designStyle,
+    parentService:
+      parent && typeof parent === 'object' ? { id: parent.id, slug: parent.slug, title: parent.title } : (parent ?? null),
+  } as unknown as Page
+}
+
 export const RenderBlocks: React.FC<{
   blocks: Page['layout'][0][]
   currentPage?: Page | null
@@ -256,7 +271,11 @@ export const RenderBlocks: React.FC<{
   // identical so the payload can still de-duplicate them.
   const seen = new WeakMap<object, unknown>()
   const blocks = slimMedia(props.blocks, seen)
-  const currentPage = slimMedia(props.currentPage, seen)
+  // Blocks only read a few page-level fields (id, parentService,
+  // serviceCategory, designStyle). Passing the whole page doc serialized the
+  // entire layout into the client payload once per client block (60+ KB each
+  // on long service pages), so hand them a slim copy instead.
+  const currentPage = slimCurrentPage(props.currentPage)
 
   const hasBlocks = blocks && Array.isArray(blocks) && blocks.length > 0
 
