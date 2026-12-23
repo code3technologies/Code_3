@@ -5,14 +5,18 @@ import { unstable_cache } from 'next/cache'
 import React from 'react'
 import { ServiceCatalogClient, type ServiceCategoryData } from './ServiceCatalogClient'
 import { getIconForServiceTitle } from '@/components/site/serviceIconMap'
+import type { Locale } from '@/utilities/getLocale'
 
-const fetchServiceCatalog = async (serviceType: string) => {
+// Queried in the page locale so Arabic pages get Arabic titles/descriptions
+// (Payload falls back to English where a page has no Arabic yet).
+const fetchServiceCatalog = async (serviceType: string, locale: Locale) => {
   const payload = await getPayload({ config: configPromise })
 
   const [topLevelResult, subServiceResult] = await Promise.all([
     payload.find({
       collection: 'pages',
       depth: 0,
+      locale,
       limit: 50,
       where: {
         and: [
@@ -26,6 +30,7 @@ const fetchServiceCatalog = async (serviceType: string) => {
     payload.find({
       collection: 'pages',
       depth: 0,
+      locale,
       limit: 300,
       where: {
         and: [
@@ -65,14 +70,16 @@ const fetchServiceCatalog = async (serviceType: string) => {
   return categories
 }
 
-const getCachedServiceCatalog = (serviceType: string) =>
-  unstable_cache(() => fetchServiceCatalog(serviceType), ['service-catalog', serviceType], {
+const getCachedServiceCatalog = (serviceType: string, locale: Locale) =>
+  unstable_cache(() => fetchServiceCatalog(serviceType, locale), ['service-catalog', serviceType, locale], {
     tags: ['pages-sitemap'],
   })()
 
-export const ServiceCatalogBlock: React.FC<ServiceCatalogBlockProps & { id?: string }> = async (props) => {
-  const { id, serviceType = 'infrastructure' } = props
-  const categories = await getCachedServiceCatalog(serviceType)
+export const ServiceCatalogBlock: React.FC<ServiceCatalogBlockProps & { id?: string; locale?: Locale }> = async (
+  props,
+) => {
+  const { id, serviceType = 'infrastructure', locale = 'en' } = props
+  const categories = await getCachedServiceCatalog(serviceType, locale)
 
   return (
     <div id={`block-${id}`}>
