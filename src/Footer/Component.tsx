@@ -98,6 +98,7 @@ const getFooterServicePages = (locale: 'en' | 'ar') =>
         depth: 0,
         limit: 300,
         locale,
+        select: { title: true, slug: true, serviceCategory: true, parentService: true },
         sort: ['navOrder', 'title'],
         where: {
           and: [
@@ -137,6 +138,7 @@ const getFooterBrandPartnerPages = (locale: 'en' | 'ar') =>
         depth: 0,
         limit: 100,
         locale,
+        select: { title: true, slug: true },
         sort: 'title',
         where: {
           and: [

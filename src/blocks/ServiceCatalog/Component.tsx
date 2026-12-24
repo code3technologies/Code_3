@@ -18,6 +18,7 @@ const fetchServiceCatalog = async (serviceType: string, locale: Locale) => {
       depth: 0,
       locale,
       limit: 50,
+      select: { title: true },
       where: {
         and: [
           { serviceCategory: { equals: serviceType } },
@@ -32,6 +33,7 @@ const fetchServiceCatalog = async (serviceType: string, locale: Locale) => {
       depth: 0,
       locale,
       limit: 300,
+      select: { title: true, slug: true, icon: true, parentService: true, meta: { description: true } },
       where: {
         and: [
           { serviceCategory: { equals: serviceType } },

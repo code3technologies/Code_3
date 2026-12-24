@@ -24,11 +24,14 @@ const fetchSiblingNav = async (parentId: string, currentId: string) => {
   const payload = await getPayload({ config: configPromise })
 
   const [parent, siblingsResult] = await Promise.all([
-    payload.findByID({ collection: 'pages', id: parentId, depth: 0 }).catch(() => null),
+    payload
+      .findByID({ collection: 'pages', id: parentId, depth: 0, select: { title: true, slug: true } })
+      .catch(() => null),
     payload.find({
       collection: 'pages',
       depth: 0,
       limit: 100,
+      select: { title: true, slug: true },
       sort: 'title',
       where: {
         and: [

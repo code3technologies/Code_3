@@ -85,9 +85,13 @@ const getNavData = (locale: Locale) =>
     async () => {
     const payload = await getPayload({ config: configPromise })
 
+    // Only the nav fields: loading full page docs (every layout block, populated
+    // to depth 2) for up to 500 pages made this rebuild take minutes after each
+    // publish. parentService comes back as a plain ID at depth 0.
     const pagesRes = await payload.find({
       collection: 'pages',
-      depth: 2,
+      depth: 0,
+      select: { title: true, slug: true, serviceCategory: true, parentService: true },
       // Was 200 - the infrastructure+digital service page count has grown past
       // that, which silently dropped whichever pages sorted past the cutoff
       // (navOrder, then title) from every menu and the footer site-wide.
@@ -138,6 +142,7 @@ const getNavData = (locale: Locale) =>
       collection: 'pages',
       depth: 1,
       limit: 1,
+      select: { layout: true },
       where: { slug: { equals: 'technology-partners' } },
     })
     const techPartnersPage = techPartnersPageRes.docs?.[0] as Page | undefined
