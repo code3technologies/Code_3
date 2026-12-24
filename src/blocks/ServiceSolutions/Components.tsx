@@ -49,15 +49,27 @@ function mapPageToServiceCard(page: Page, locale: Locale): ServiceCard {
   }
 }
 
+// Only the fields mapPageToServiceCard reads: full docs (every layout block,
+// populated to depth 1) made the rebuild after each publish take seconds.
+const CARD_FIELDS = {
+  title: true,
+  slug: true,
+  serviceCategory: true,
+  icon: true,
+  hero: { subText: true },
+  meta: { description: true },
+} as const
+
 // Both queries run in the page locale so Arabic pages get Arabic card text
 // (Payload falls back to English where a page has no Arabic yet).
 const fetchChildServicePages = async (parentId: string, locale: Locale) => {
   const payload = await getPayload({ config: configPromise })
   const result = await payload.find({
     collection: 'pages',
-    depth: 1,
+    depth: 0,
     locale,
     limit: 50,
+    select: CARD_FIELDS,
     where: {
       and: [
         {
@@ -80,9 +92,10 @@ const fetchTopLevelServicePages = async (serviceType: string, locale: Locale) =>
   const payload = await getPayload({ config: configPromise })
   const result = await payload.find({
     collection: 'pages',
-    depth: 1,
+    depth: 0,
     locale,
     limit: 50,
+    select: CARD_FIELDS,
     where: {
       and: [
         {
@@ -153,10 +166,12 @@ export const ServiceSolutionsBlock: React.FC<ServiceSolutionsBlockExtendedProps>
       currentPage?.serviceCategory === 'digital') &&
     !currentPageParentServiceId
 
-  const pages: Page[] =
+  // Partial docs (CARD_FIELDS only) - mapPageToServiceCard reads nothing else.
+  const pages = (
     isServiceDetailPage && currentPage?.id
       ? await getCachedChildServicePages(currentPage.id, locale)
       : await getCachedTopLevelServicePages(serviceType, locale)
+  ) as Page[]
 
   const filteredPages = pages.filter((p) => p.id !== currentPage?.id)
   const services = filteredPages.map((p) => mapPageToServiceCard(p, locale))
