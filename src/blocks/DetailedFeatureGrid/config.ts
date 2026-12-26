@@ -28,6 +28,15 @@ export const DetailedFeatureGrid: Block = {
       localized: true,
     },
     {
+      name: 'applicationsLabel',
+      type: 'text',
+      label: 'Bullet List Heading (optional)',
+      localized: true,
+      admin: {
+        description: 'Heading shown above each card\'s bullet list, e.g. "Typically includes:". Leave empty to use "Common applications:".',
+      },
+    },
+    {
       name: 'items',
       type: 'array',
       label: 'Items',
