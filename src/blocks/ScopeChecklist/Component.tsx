@@ -73,7 +73,11 @@ import {
 
 type Props = {
   className?: string
+  locale?: string
 } & ScopeChecklistBlockProps
+
+// The badge field defaults to this English text, so Arabic saves can store it too.
+const DEFAULT_BADGE = "WHAT'S COVERED"
 
 function CheckIcon({ className = 'h-4 w-4' }: { className?: string }) {
   return (
@@ -426,7 +430,9 @@ function MonthlyCadence({ badge, title, subtitle, items, note }: ScopeChecklistB
   )
 }
 
-export const ScopeChecklistBlock: React.FC<Props> = (props) => {
+export const ScopeChecklistBlock: React.FC<Props> = (rawProps) => {
+  const props =
+    rawProps.locale === 'ar' && rawProps.badge === DEFAULT_BADGE ? { ...rawProps, badge: 'ما يشمله' } : rawProps
   const { className, items = [], layoutStyle } = props
   if (!items || items.length === 0) return null
 
