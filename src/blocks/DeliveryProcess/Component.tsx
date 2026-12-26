@@ -11,12 +11,13 @@ import { CtaButton } from '@/components/site/CtaButton'
 
 type Props = {
   className?: string
+  locale?: string
 } & DeliveryProcessBlockProps
 
 type StepItem = NonNullable<DeliveryProcessBlockProps['steps']>[number]
 
-function StepLabel({ step, index }: { step: StepItem; index: number }) {
-  return step.stepLabel || `STEP ${String(index + 1).padStart(2, '0')}`
+function StepLabel({ step, index, locale }: { step: StepItem; index: number; locale?: string }) {
+  return step.stepLabel || `${locale === 'ar' ? 'الخطوة' : 'STEP'} ${String(index + 1).padStart(2, '0')}`
 }
 
 export const DeliveryProcessBlock: React.FC<Props> = ({
@@ -30,6 +31,7 @@ export const DeliveryProcessBlock: React.FC<Props> = ({
   ctaUrl,
   ctaLabel2,
   ctaUrl2,
+  locale,
 }) => {
   const safeSteps = steps || []
   const timelineRef = useRef<HTMLDivElement>(null)
@@ -100,7 +102,7 @@ export const DeliveryProcessBlock: React.FC<Props> = ({
                   )}
                 </div>
                 <span className="mb-1 block text-xs font-semibold tracking-wider text-primary_red md:mb-2">
-                  <StepLabel step={step} index={index} />
+                  <StepLabel step={step} index={index} locale={locale} />
                 </span>
                 <h3 className="mb-1 text-base font-semibold text-foreground md:mb-2">{step.title}</h3>
                 <p className="text-sm leading-relaxed text-gray-600">{step.description}</p>

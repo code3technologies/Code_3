@@ -30,6 +30,7 @@ function getStepIcon(text?: string | null): LucideIcon {
 
 type Props = {
   className?: string
+  locale?: string
 } & AlternatingTimelineBlockProps
 
 // A spacious, single-column timeline with large step markers on a left-hand
@@ -46,6 +47,7 @@ export const AlternatingTimelineBlock: React.FC<Props> = ({
   ctaText,
   ctaLabel,
   ctaUrl,
+  locale,
 }) => {
   const safeSteps = steps || []
   if (safeSteps.length === 0) return null
@@ -76,7 +78,7 @@ export const AlternatingTimelineBlock: React.FC<Props> = ({
 
                     <div>
                       <span className="text-xs font-bold uppercase tracking-wide text-primary_red">
-                        Step {String(index + 1).padStart(2, '0')}
+                        {locale === 'ar' ? 'الخطوة' : 'Step'} {String(index + 1).padStart(2, '0')}
                       </span>
                       <h3 className="mt-1 text-xl font-bold text-foreground">{step.title}</h3>
                       <p className="mt-2 text-base leading-relaxed text-gray-600">{step.description}</p>

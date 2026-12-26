@@ -223,6 +223,7 @@ function getItemIcon(text?: string | null): LucideIcon {
 
 type Props = {
   className?: string
+  locale?: string
   design?: 'modern'
 } & DetailedFeatureGridBlockProps
 
@@ -235,6 +236,7 @@ export const DetailedFeatureGridBlock: React.FC<Props> = ({
   items = [],
   footer,
   design,
+  locale,
 }) => {
   const modern = design === 'modern'
   const safeItems = items || []
@@ -300,7 +302,7 @@ export const DetailedFeatureGridBlock: React.FC<Props> = ({
                 {applications.length > 0 && !modern && (
                   <div className="mt-1">
                     <div className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-gray-400">
-                      {applicationsLabel || 'Common applications:'}
+                      {applicationsLabel || (locale === 'ar' ? 'تطبيقات شائعة:' : 'Common applications:')}
                     </div>
                     <ul className="space-y-1.5">
                       {applications.map((app, appIndex) => (
