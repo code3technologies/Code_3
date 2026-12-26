@@ -226,7 +226,16 @@ type Props = {
   design?: 'modern'
 } & DetailedFeatureGridBlockProps
 
-export const DetailedFeatureGridBlock: React.FC<Props> = ({ className, badge, title, subtitle, items = [], footer, design }) => {
+export const DetailedFeatureGridBlock: React.FC<Props> = ({
+  className,
+  badge,
+  title,
+  subtitle,
+  applicationsLabel,
+  items = [],
+  footer,
+  design,
+}) => {
   const modern = design === 'modern'
   const safeItems = items || []
   if (safeItems.length === 0) return null
@@ -291,7 +300,7 @@ export const DetailedFeatureGridBlock: React.FC<Props> = ({ className, badge, ti
                 {applications.length > 0 && !modern && (
                   <div className="mt-1">
                     <div className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-gray-400">
-                      Common applications:
+                      {applicationsLabel || 'Common applications:'}
                     </div>
                     <ul className="space-y-1.5">
                       {applications.map((app, appIndex) => (

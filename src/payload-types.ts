@@ -3269,6 +3269,10 @@ export interface DetailedFeatureGridBlock {
   badge?: string | null;
   title: string;
   subtitle?: string | null;
+  /**
+   * Heading shown above each card's bullet list, e.g. "Typically includes:". Leave empty to use "Common applications:".
+   */
+  applicationsLabel?: string | null;
   items?:
     | {
         title: string;
@@ -7497,6 +7501,7 @@ export interface DetailedFeatureGridBlockSelect<T extends boolean = true> {
   badge?: T;
   title?: T;
   subtitle?: T;
+  applicationsLabel?: T;
   items?:
     | T
     | {
