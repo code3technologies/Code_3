@@ -20,16 +20,19 @@ const ArrowIcon = ({ flipped = false }: { flipped?: boolean }) => (
   </svg>
 )
 
-const fetchSiblingNav = async (parentId: string, currentId: string) => {
+const fetchSiblingNav = async (parentId: string, currentId: string, isArabic: boolean) => {
   const payload = await getPayload({ config: configPromise })
+  const locale = isArabic ? 'ar' : 'en'
+  const prefix = isArabic ? '/ar' : ''
 
   const [parent, siblingsResult] = await Promise.all([
     payload
-      .findByID({ collection: 'pages', id: parentId, depth: 0, select: { title: true, slug: true } })
+      .findByID({ collection: 'pages', id: parentId, depth: 0, locale, select: { title: true, slug: true } })
       .catch(() => null),
     payload.find({
       collection: 'pages',
       depth: 0,
+      locale,
       limit: 100,
       select: { title: true, slug: true },
       sort: 'title',
@@ -45,38 +48,49 @@ const fetchSiblingNav = async (parentId: string, currentId: string) => {
 
   const siblings: NavLink[] = (siblingsResult.docs as Page[])
     .filter((p) => p.id !== currentId)
-    .map((p) => ({ label: p.title, href: `/service/${p.slug}` }))
+    .map((p) => ({ label: p.title, href: `${prefix}/service/${p.slug}` }))
 
   const parentLink: NavLink | null =
     parent && typeof parent === 'object' && 'slug' in parent && (parent as Page).slug
-      ? { label: (parent as Page).title, href: `/service/${(parent as Page).slug}` }
+      ? { label: (parent as Page).title, href: `${prefix}/service/${(parent as Page).slug}` }
       : null
 
   return { parentLink, siblings }
 }
 
-const getCachedSiblingNav = (parentId: string, currentId: string) =>
-  unstable_cache(() => fetchSiblingNav(parentId, currentId), ['sub-services-nav', parentId, currentId], {
-    tags: ['pages-sitemap'],
-  })()
+const getCachedSiblingNav = (parentId: string, currentId: string, isArabic: boolean) =>
+  unstable_cache(
+    () => fetchSiblingNav(parentId, currentId, isArabic),
+    ['sub-services-nav', parentId, currentId, isArabic ? 'ar' : 'en'],
+    { tags: ['pages-sitemap'] },
+  )()
 
 type Props = {
   className?: string
   currentPage?: Page | null
+  locale?: string
 } & SubServicesNavBlockProps
 
-export const SubServicesNavBlock: React.FC<Props> = async ({ className, title, currentPage }) => {
+export const SubServicesNavBlock: React.FC<Props> = async ({ className, title, currentPage, locale }) => {
   if (!currentPage) return null
 
   const parentRaw = (currentPage as unknown as { parentService?: string | Page | null }).parentService
   const parentId = typeof parentRaw === 'object' && parentRaw ? parentRaw.id : parentRaw
   if (!parentId) return null
 
-  const { parentLink, siblings } = await getCachedSiblingNav(parentId, currentPage.id)
+  const isArabic = locale === 'ar'
+  const { parentLink, siblings } = await getCachedSiblingNav(parentId, currentPage.id, isArabic)
 
   if (!parentLink && siblings.length === 0) return null
 
-  const heading = title || (parentLink ? `Explore More in ${parentLink.label}` : 'Explore More Services')
+  const defaultHeading = isArabic
+    ? parentLink
+      ? `استكشف المزيد في ${parentLink.label}`
+      : 'استكشف المزيد من الخدمات'
+    : parentLink
+      ? `Explore More in ${parentLink.label}`
+      : 'Explore More Services'
+  const heading = title || defaultHeading
 
   return (
     <section className={cn('bg-gray-50/80 py-8 md:py-10', className)}>
