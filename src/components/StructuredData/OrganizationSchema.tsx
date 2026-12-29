@@ -70,7 +70,7 @@ export const OrganizationSchema = async () => {
     // the variants and the location tied together in one entity.
     '@id': `${siteUrl.replace(/\/+$/, '')}/#organization`,
     name: address?.companyName || 'CODE3 Technologies',
-    alternateName: ['CODE3', 'CODE 3'],
+    alternateName: ['CODE3', 'CODE 3', 'Code3 Technologies', 'Code 3 Technologies', 'Code 3 Technology'],
     description:
       'CODE3 Technologies is a Dubai-based IT infrastructure, cybersecurity, security systems and audio-visual integrator serving businesses across the UAE.',
     url: siteUrl,
