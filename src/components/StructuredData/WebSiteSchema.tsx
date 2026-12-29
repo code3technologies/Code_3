@@ -12,6 +12,9 @@ export const WebSiteSchema = () => {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'CODE3 Technologies',
+    // Google reads these for the site name shown in results; covers the
+    // spaced spellings people search for ("code 3 technology").
+    alternateName: ['CODE3', 'Code 3 Technologies', 'Code 3 Technology'],
     url: siteUrl,
     potentialAction: {
       '@type': 'SearchAction',

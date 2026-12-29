@@ -33,7 +33,9 @@ export const VendorFinderCard: React.FC = () => {
         target="_blank"
         rel="noopener noreferrer"
         className="btn btn--style-primary btn--size-medium"
-        style={{ margin: 0, textDecoration: 'none' }}
+        // The admin's link colour overrides .btn's text colour on an <a>, which made the
+        // label the same dark grey as the button. Set it explicitly to match Payload buttons.
+        style={{ margin: 0, textDecoration: 'none', color: 'var(--theme-elevation-0)' }}
       >
         Open Vendor Finder ↗
       </a>
