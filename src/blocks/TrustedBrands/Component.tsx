@@ -94,9 +94,12 @@ export const TrustedBrandsBlock: React.FC<Props> = ({
         alt={brand.name}
         size="180px"
         displayWidth={180}
+        // In the grid, cards on phones are narrower than 180px, so cap the
+        // logo at the card's width too (object-contain keeps it unclipped).
+        pictureClassName={wrap ? 'flex w-full justify-center' : undefined}
         imgClassName={cn(
-          'w-auto max-w-[180px] object-contain transition-all duration-300',
-          wrap ? 'h-14 md:h-20' : 'h-16 md:h-24',
+          'w-auto object-contain transition-all duration-300',
+          wrap ? 'h-14 max-w-[min(180px,100%)] md:h-20' : 'h-16 max-w-[180px] md:h-24',
         )}
         onError={() => setLogoFailed(true)}
       />
@@ -126,7 +129,7 @@ export const TrustedBrandsBlock: React.FC<Props> = ({
             href={brandLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="block transition-transform duration-300 hover:scale-110 cursor-pointer"
+            className={cn('block transition-transform duration-300 hover:scale-110 cursor-pointer', wrap && 'w-full min-w-0')}
           >
             {logoContent}
           </a>
@@ -136,14 +139,14 @@ export const TrustedBrandsBlock: React.FC<Props> = ({
       return (
         <Link
           href={brandLink}
-          className="block transition-transform duration-300 hover:scale-110 cursor-pointer"
+          className={cn('block transition-transform duration-300 hover:scale-110 cursor-pointer', wrap && 'w-full min-w-0')}
         >
           {logoContent}
         </Link>
       )
     }
 
-    return <div className="opacity-90">{logoContent}</div>
+    return <div className={cn('opacity-90', wrap && 'w-full min-w-0')}>{logoContent}</div>
   }
 
   if (duplicatedBrands.length === 0) {
